@@ -66,4 +66,39 @@
       if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   }
+
+  /* 카드 썸네일 이미지 전환 (예: 착용컷 ↔ 8컬러 보기) */
+  Array.prototype.forEach.call(document.querySelectorAll('.thumb-toggles'), function (group) {
+    var card = group.closest('.card');
+    var img = card ? card.querySelector('img') : null;
+    var btns = Array.prototype.slice.call(group.querySelectorAll('.thumb-toggle'));
+
+    function pick(btn) {
+      var src = btn.getAttribute('data-src');
+      if (!img || !src) return;
+      img.setAttribute('src', src);
+      var alt = btn.getAttribute('data-alt');
+      if (alt) img.setAttribute('alt', alt);
+      btns.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
+    btns.forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        pick(btn);
+      });
+      btn.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+          e.preventDefault();
+          e.stopPropagation();
+          pick(btn);
+        }
+      });
+    });
+  });
 })();

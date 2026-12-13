@@ -157,6 +157,24 @@ h1,h2,p{margin:0}
 .card-price em{font-style:normal;font-weight:500;font-size:12.5px;margin-left:1px}
 .card.is-hidden{display:none}
 
+/* ---------- card thumb image toggle ---------- */
+.thumb-toggles{
+  position:absolute;right:8px;bottom:8px;z-index:2;
+  display:flex;gap:4px;
+}
+.thumb-toggle{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:4px 8px;border-radius:999px;
+  background:rgba(255,255,255,.92);border:1px solid rgba(34,32,30,.1);
+  font-size:10.5px;line-height:1.25;font-weight:500;letter-spacing:-0.01em;color:#5d574f;
+  cursor:pointer;user-select:none;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  transition:background .2s,color .2s,border-color .2s;
+}
+.thumb-toggle:hover{border-color:rgba(34,32,30,.28);color:#22201e}
+.thumb-toggle.is-active{background:#22201e;border-color:#22201e;color:#fff}
+.thumb-toggle:focus-visible{outline:2px solid var(--gold,#b08d57);outline-offset:2px}
+
 .price-note{
   margin:26px 0 0;padding-top:16px;border-top:1px solid var(--line);
   font-size:11.5px;color:#9a948c;text-align:right;
@@ -215,6 +233,8 @@ h1,h2,p{margin:0}
   .card-spec{font-size:11px;margin-top:4px;line-height:1.4}
   .card-price{font-size:13.5px;margin-top:6px}
   .card-price em{font-size:11.5px}
+  .thumb-toggles{right:6px;bottom:6px;gap:3px}
+  .thumb-toggle{padding:3px 6px;font-size:9.5px}
   .price-note{font-size:11px;text-align:left;line-height:1.55}
 
   .promise-list{gap:10px 14px;padding-top:14px;padding-bottom:14px;justify-content:flex-start}

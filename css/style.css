@@ -155,6 +155,9 @@ h1,h2,p{margin:0}
 .card-spec{display:block;margin-top:5px;font-size:12px;color:var(--sub);letter-spacing:0;word-break:keep-all}
 .card-price{display:block;margin-top:8px;font-size:15px;font-weight:700;letter-spacing:-0.01em}
 .card-price em{font-style:normal;font-weight:500;font-size:12.5px;margin-left:1px}
+.card-price-multi{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13px}
+.card-price-multi span{white-space:nowrap}
+.card-price-multi em{font-size:11px;margin-left:0}
 .card.is-hidden{display:none}
 
 /* ---------- card thumb image toggle ---------- */
@@ -235,6 +238,8 @@ h1,h2,p{margin:0}
   .card-spec{font-size:11px;margin-top:4px;line-height:1.4}
   .card-price{font-size:13.5px;margin-top:6px}
   .card-price em{font-size:11.5px}
+  .card-price-multi{font-size:11.5px;gap:1px 7px}
+  .card-price-multi em{font-size:10px}
   .thumb-toggles{right:6px;bottom:6px;gap:3px;max-width:calc(100% - 12px)}
   .thumb-toggle{padding:3px 5px;font-size:9px}
   .price-note{font-size:11px;text-align:left;line-height:1.55}

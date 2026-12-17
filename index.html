@@ -76,10 +76,16 @@
     <div class="hero">
       <div class="hero-track" id="hero-track" tabindex="0" role="group" aria-label="브랜드 배너 2장 — 좌우로 넘겨 보세요">
         <div class="hero-slide" role="group" aria-label="1번 배너">
-          <img src="assets/banners/hero-1.jpg" alt="피부에 닿는 주얼리, 안전함까지 고릅니다 — SGS 유해물질 251종 불검출(진주·크리스탈), 고광택 크리스탈 핵진주·천연원석·925 실버 안내" width="1920" height="400" fetchpriority="high" decoding="async">
+          <picture>
+            <source media="(max-width: 768px)" srcset="assets/banners/hero-1-mobile.jpg">
+            <img src="assets/banners/hero-1.jpg" alt="피부에 닿는 주얼리, 안전함까지 고릅니다 — SGS 유해물질 251종 불검출(진주·크리스탈), 고광택 크리스탈 핵진주·천연원석·925 실버 안내" width="1920" height="400" fetchpriority="high" decoding="async">
+          </picture>
         </div>
         <div class="hero-slide" role="group" aria-label="2번 배너">
-          <img src="assets/banners/hero-2.jpg" alt="다무아샵 핸드메이드 제작 — 고광택 크리스탈 핵진주 목걸이를 직접 만드는 모습과 8mm 8컬러 진주 안내" width="1920" height="400" loading="lazy" decoding="async">
+          <picture>
+            <source media="(max-width: 768px)" srcset="assets/banners/hero-2-mobile.jpg">
+            <img src="assets/banners/hero-2.jpg" alt="다무아샵 핸드메이드 제작 — 고광택 크리스탈 핵진주 목걸이를 직접 만드는 모습과 8mm 8컬러 진주 안내" width="1920" height="400" loading="lazy" decoding="async">
+          </picture>
         </div>
       </div>
       <button type="button" class="hero-arrow hero-arrow--prev" data-hero="prev" aria-label="이전 배너">

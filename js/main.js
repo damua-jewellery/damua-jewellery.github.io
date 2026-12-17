@@ -4,19 +4,32 @@
   var grid = document.getElementById('grid');
   var cards = grid ? Array.prototype.slice.call(grid.querySelectorAll('.card')) : [];
   var countEl = document.getElementById('count');
+  var countLabelEl = document.getElementById('count-label');
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
   var mTabs = Array.prototype.slice.call(document.querySelectorAll('.m-tab'));
   var toggle = document.querySelector('.menu-toggle');
   var menu = document.getElementById('mobile-menu');
 
+  var CAT_LABELS = {
+    all: '전체',
+    pearl: '진주',
+    stone: '원석',
+    birthstone: '탄생석',
+    silver: '925 실버',
+    unique: '유일 핸드메이드 맞춤'
+  };
+
   function applyFilter(filter) {
     var shown = 0;
     cards.forEach(function (card) {
-      var match = filter === 'all' || card.getAttribute('data-cat') === filter;
+      var cat = card.getAttribute('data-cat') || '';
+      var list = cat.split(/\s+/);
+      var match = filter === 'all' || list.indexOf(filter) !== -1;
       card.classList.toggle('is-hidden', !match);
       if (match) shown++;
     });
     if (countEl) countEl.textContent = String(shown);
+    if (countLabelEl) countLabelEl.textContent = CAT_LABELS[filter] || '전체';
 
     tabs.forEach(function (t) {
       var on = t.getAttribute('data-filter') === filter;
@@ -28,9 +41,18 @@
     });
   }
 
+  function scrollToCollectionIfNeeded() {
+    var col = document.getElementById('collection');
+    if (!col) return;
+    if (col.getBoundingClientRect().top > 90) {
+      col.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
   tabs.concat(mTabs).forEach(function (t) {
     t.addEventListener('click', function () {
       applyFilter(t.getAttribute('data-filter'));
+      scrollToCollectionIfNeeded();
       closeMenu();
     });
   });
@@ -55,7 +77,7 @@
       if (e.key === 'Escape') closeMenu();
     });
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 820) closeMenu();
+      if (window.innerWidth > 900) closeMenu();
     });
   }
 

@@ -70,15 +70,33 @@
 
 <main id="top">
 
-  <section class="band">
-    <div class="band-inner">
-      <p class="band-eyebrow">DAMUA SHOP · MODE &amp; CRAFT</p>
-      <h1 class="band-title">일상에 빛을 더하는 주얼리</h1>
-      <p class="band-sub">고광택 크리스탈 진주 · 천연 원석 · 925 실버</p>
-      <div class="band-actions">
-        <a class="btn btn-solid" href="https://smartstore.naver.com/damua_shop" target="_blank" rel="noopener">스마트스토어 바로가기</a>
-        <button type="button" class="btn btn-line" data-scroll="collection">컬렉션 보기</button>
+  <section class="band" aria-label="다무아샵 브랜드 배너">
+    <h1 class="sr-only">다무아샵 DAMUA SHOP — 일상에 빛을 더하는 주얼리</h1>
+
+    <div class="hero">
+      <div class="hero-track" id="hero-track" tabindex="0" role="group" aria-label="브랜드 배너 2장 — 좌우로 넘겨 보세요">
+        <div class="hero-slide" role="group" aria-label="1번 배너">
+          <img src="assets/banners/hero-1.jpg" alt="피부에 닿는 주얼리, 안전함까지 고릅니다 — SGS 유해물질 251종 불검출(진주·크리스탈), 고광택 크리스탈 핵진주·천연원석·925 실버 안내" width="1920" height="400" fetchpriority="high" decoding="async">
+        </div>
+        <div class="hero-slide" role="group" aria-label="2번 배너">
+          <img src="assets/banners/hero-2.jpg" alt="다무아샵 핸드메이드 제작 — 고광택 크리스탈 핵진주 목걸이를 직접 만드는 모습과 8mm 8컬러 진주 안내" width="1920" height="400" loading="lazy" decoding="async">
+        </div>
       </div>
+      <button type="button" class="hero-arrow hero-arrow--prev" data-hero="prev" aria-label="이전 배너">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
+      </button>
+      <button type="button" class="hero-arrow hero-arrow--next" data-hero="next" aria-label="다음 배너">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
+      </button>
+      <div class="hero-dots" role="group" aria-label="배너 선택">
+        <button type="button" class="hero-dot is-active" data-hero="0" aria-pressed="true" aria-label="1번 배너 보기"></button>
+        <button type="button" class="hero-dot" data-hero="1" aria-pressed="false" aria-label="2번 배너 보기"></button>
+      </div>
+    </div>
+
+    <div class="band-actions">
+      <a class="btn btn-solid" href="https://smartstore.naver.com/damua_shop" target="_blank" rel="noopener">스마트스토어 바로가기</a>
+      <button type="button" class="btn btn-line" data-scroll="collection">컬렉션 보기</button>
     </div>
   </section>
 
@@ -91,149 +109,221 @@
 
       <div class="grid" id="grid">
 
-        <a class="card" data-cat="necklace" href="https://smartstore.naver.com/damua_shop/products/13933148919" target="_blank" rel="noopener">
-          <span class="thumb"><img src="assets/products/01-4mm-pastel-necklace.jpg" alt="4mm 파스텔 크리스탈 진주 데일리 목걸이" width="800" height="800" loading="eager" decoding="async"></span>
-          <span class="card-body">
-            <span class="card-name">4mm 파스텔 크리스탈 진주 데일리 목걸이</span>
-            <span class="card-spec">4mm · 38cm 기본 · 길이 선택</span>
-            <span class="card-price">29,000<em>원</em></span>
-          </span>
-        </a>
-
-        <a class="card" data-cat="necklace" href="https://smartstore.naver.com/damua_shop/products/13912232032" target="_blank" rel="noopener">
-          <span class="thumb"><img src="assets/products/02-8mm-3mm-pastel-50cm.jpg" alt="8mm 3mm 멀티 파스텔 크리스탈 진주 목걸이 50cm" width="800" height="800" loading="eager" decoding="async"></span>
-          <span class="card-body">
-            <span class="card-name">8mm·3mm 멀티 파스텔 진주 목걸이</span>
-            <span class="card-spec">8mm·3mm · 50cm · 925 실버 고리</span>
-            <span class="card-price">48,000<em>원</em></span>
-          </span>
-        </a>
-
-        <a class="card" data-cat="necklace" href="https://smartstore.naver.com/damua_shop/products/13933151690" target="_blank" rel="noopener">
-          <span class="thumb"><img src="assets/products/03-abalone-flower-60cm.jpg" alt="피콕 진주 전복 자개 꽃 펜던트 60cm 롱 목걸이" width="800" height="800" loading="eager" decoding="async"></span>
-          <span class="card-body">
-            <span class="card-name">전복 자개 꽃 펜던트 롱 목걸이</span>
-            <span class="card-spec">8mm 피콕 · 60cm · 자개 4cm</span>
-            <span class="card-price">68,000<em>원</em></span>
-          </span>
-        </a>
-
-        <a class="card" data-cat="necklace" href="https://smartstore.naver.com/damua_shop/products/13933223352" target="_blank" rel="noopener">
-          <span class="thumb"><img src="assets/products/04-peacock-80cm-mix.jpg" alt="피콕 진주 80cm 멀티 믹스 롱 목걸이" width="800" height="800" loading="eager" decoding="async"></span>
-          <span class="card-body">
-            <span class="card-name">피콕 진주 80cm 멀티 믹스 롱 목걸이</span>
-            <span class="card-spec">8mm 피콕 · 터키석·토파즈 · 80cm</span>
-            <span class="card-price">65,000<em>원</em></span>
-          </span>
-        </a>
-
-        <a class="card" data-cat="necklace" href="https://smartstore.naver.com/damua_shop/products/13933259711" target="_blank" rel="noopener">
-          <span class="thumb"><img src="assets/products/05-royalblue-10mm-necklace.jpg" alt="10mm 로열 블루 고광택 크리스탈 진주 목걸이" width="800" height="800" loading="lazy" decoding="async"></span>
-          <span class="card-body">
-            <span class="card-name">10mm 로열 블루 진주 목걸이</span>
-            <span class="card-spec">10mm · 40cm 기본 (5cm당 +5,000원)</span>
-            <span class="card-price">45,000<em>원</em></span>
-          </span>
-        </a>
-
-        <a class="card" data-cat="necklace" href="https://smartstore.naver.com/damua_shop/products/13913661160" target="_blank" rel="noopener">
-          <span class="thumb">
-            <img src="assets/products/10.jpg" alt="8mm 8컬러 크리스탈 진주 목걸이 착용컷" width="800" height="800" loading="lazy" decoding="async">
-            <span class="thumb-toggles" role="group" aria-label="상품 이미지 보기">
-              <span class="thumb-toggle is-active" role="button" tabindex="0" aria-pressed="true" data-src="assets/products/10.jpg" data-alt="8mm 8컬러 크리스탈 진주 목걸이 착용컷">착용컷</span>
-              <span class="thumb-toggle" role="button" tabindex="0" aria-pressed="false" data-src="assets/products/10-colors.jpg" data-alt="8mm 8컬러 크리스탈 진주 목걸이 8컬러 안내 (1~8번)">8컬러 보기</span>
+        <article class="card" data-cat="necklace">
+          <a class="card-main" href="https://smartstore.naver.com/damua_shop/products/13933148919" target="_blank" rel="noopener" aria-label="4mm 파스텔 상품 보기 (네이버 스마트스토어)">
+            <span class="thumb"><img src="assets/products/01-4mm-pastel-necklace.jpg" alt="4mm 파스텔 크리스탈 진주 데일리 목걸이" width="800" height="800" loading="eager" decoding="async"></span>
+            <span class="card-body">
+              <span class="card-name">4mm 파스텔 크리스탈 진주 데일리 목걸이</span>
+              <span class="card-spec">4mm · 38cm 기본 · 길이 선택</span>
+              <span class="card-price">29,000<em>원</em></span>
             </span>
-          </span>
-          <span class="card-body">
-            <span class="card-name">8mm 8컬러 크리스탈 진주 목걸이</span>
-            <span class="card-spec">8mm · 8컬러(1~8번) · 40cm 기본</span>
-            <span class="card-price">41,000<em>원</em></span>
-          </span>
-        </a>
+          </a>
+          <div class="card-buy">
+            <a class="buy buy-naver" href="https://smartstore.naver.com/damua_shop/products/13933148919" target="_blank" rel="noopener" aria-label="4mm 파스텔 네이버에서 구매">네이버 구매</a>
+            <a class="buy buy-coupang" href="https://www.coupang.com/vp/products/9877230013" target="_blank" rel="noopener" aria-label="4mm 파스텔 쿠팡에서 구매">쿠팡 구매</a>
+          </div>
+        </article>
 
-        <a class="card" data-cat="bracelet" href="https://smartstore.naver.com/damua_shop/products/13933267903" target="_blank" rel="noopener">
-          <span class="thumb"><img src="assets/products/06-royalblue-10mm-bracelet.jpg" alt="10mm 로열 블루 고광택 크리스탈 진주 데일리 팔찌 착용컷" width="800" height="800" loading="lazy" decoding="async"></span>
-          <span class="card-body">
-            <span class="card-name">10mm 로열 블루 진주 데일리 팔찌</span>
-            <span class="card-spec">10mm · 14.5~16 / 16.5~17.5 / 18~19cm</span>
-            <span class="card-price">19,000<em>원</em></span>
-          </span>
-        </a>
-
-        <a class="card" data-cat="bracelet" href="https://smartstore.naver.com/damua_shop/products/13927670460" target="_blank" rel="noopener">
-          <span class="thumb"><img src="assets/products/07-fish-4mm-bracelet.jpg" alt="4mm 크리스탈 진주 물고기 데일리 팔찌" width="800" height="800" loading="lazy" decoding="async"></span>
-          <span class="card-body">
-            <span class="card-name">4mm 진주 물고기 데일리 팔찌</span>
-            <span class="card-spec">4mm · 재물·행운 · 골드 도금 포인트</span>
-            <span class="card-price">16,000<em>원</em></span>
-          </span>
-        </a>
-
-        <a class="card" data-cat="stone" href="https://smartstore.naver.com/damua_shop/products/13933315793" target="_blank" rel="noopener">
-          <span class="thumb"><img src="assets/products/09-sutra-tigereye-bracelet.jpg" alt="천연 호안석 반야심경 925 실버 팔찌" width="800" height="800" loading="lazy" decoding="async"></span>
-          <span class="card-body">
-            <span class="card-name">호안석 반야심경 925 실버 팔찌</span>
-            <span class="card-spec">6mm 10알·8mm 5알 · 925 실버 링</span>
-            <span class="card-price">26,800<em>원</em></span>
-          </span>
-        </a>
-
-        <a class="card" data-cat="stone" href="https://smartstore.naver.com/damua_shop" target="_blank" rel="noopener">
-          <span class="thumb">
-            <img src="assets/products/32-turquoise-pink.jpg" alt="천연 터키석 스트랜드 흑진주 포인트 목걸이 핑크 니트 착용컷" width="800" height="800" loading="lazy" decoding="async">
-            <span class="thumb-toggles" role="group" aria-label="상품 이미지 보기">
-              <span class="thumb-toggle is-active" role="button" tabindex="0" aria-pressed="true" data-src="assets/products/32-turquoise-pink.jpg" data-alt="천연 터키석 스트랜드 흑진주 포인트 목걸이 핑크 니트 착용컷">착용컷</span>
-              <span class="thumb-toggle" role="button" tabindex="0" aria-pressed="false" data-src="assets/products/32-turquoise-studio.jpg" data-alt="아이보리 실크 배경 천연 터키석 흑진주 포인트 목걸이 단독컷">단독컷</span>
-              <span class="thumb-toggle" role="button" tabindex="0" aria-pressed="false" data-src="assets/products/32-turquoise-black.jpg" data-alt="천연 터키석 스트랜드 흑진주 포인트 목걸이 검정 니트 착용컷">블랙착용</span>
-              <span class="thumb-toggle" role="button" tabindex="0" aria-pressed="false" data-src="assets/products/32-turquoise-meaning.jpg" data-alt="터키석·흑진주·문스톤·크리스탈 의미 카드">의미카드</span>
+        <article class="card" data-cat="necklace">
+          <a class="card-main" href="https://smartstore.naver.com/damua_shop/products/13912232032" target="_blank" rel="noopener" aria-label="8mm 3mm 멀티 상품 보기 (네이버 스마트스토어)">
+            <span class="thumb"><img src="assets/products/02-8mm-3mm-pastel-50cm.jpg" alt="8mm 3mm 멀티 파스텔 크리스탈 진주 목걸이 50cm" width="800" height="800" loading="eager" decoding="async"></span>
+            <span class="card-body">
+              <span class="card-name">8mm·3mm 멀티 파스텔 진주 목걸이</span>
+              <span class="card-spec">8mm·3mm · 50cm · 925 실버 고리</span>
+              <span class="card-price">48,000<em>원</em></span>
             </span>
-          </span>
-          <span class="card-body">
-            <span class="card-name">행운 수호 천연 터키석 흑진주 포인트 목걸이</span>
-            <span class="card-spec">터키석 3mm · 흑진주 8mm · 925 실버 마그넷 · 37.5~42cm (44cm↑ 3cm당 +3,000원)</span>
-            <span class="card-price">38,000<em>원</em></span>
-          </span>
-        </a>
+          </a>
+          <div class="card-buy">
+            <a class="buy buy-naver" href="https://smartstore.naver.com/damua_shop/products/13912232032" target="_blank" rel="noopener" aria-label="8mm 3mm 멀티 네이버에서 구매">네이버 구매</a>
+            <a class="buy buy-coupang" href="https://www.coupang.com/vp/products/9856660170" target="_blank" rel="noopener" aria-label="8mm 3mm 멀티 쿠팡에서 구매">쿠팡 구매</a>
+          </div>
+        </article>
 
-        <a class="card" data-cat="stone" href="https://smartstore.naver.com/damua_shop" target="_blank" rel="noopener">
-          <span class="thumb">
-            <img src="assets/products/33-tigereye-set.jpg" alt="천연 호안석 6mm 크리스탈 목걸이·팔찌 세트 실버 배경 컷" width="800" height="800" loading="lazy" decoding="async">
-            <span class="thumb-toggles" role="group" aria-label="상품 이미지 보기">
-              <span class="thumb-toggle is-active" role="button" tabindex="0" aria-pressed="true" data-src="assets/products/33-tigereye-set.jpg" data-alt="천연 호안석 6mm 크리스탈 목걸이·팔찌 세트 실버 배경 컷">세트컷</span>
-              <span class="thumb-toggle" role="button" tabindex="0" aria-pressed="false" data-src="assets/products/33-tigereye-necklace.jpg" data-alt="천연 호안석 6mm 크리스탈 목걸이 블랙 미러 단독컷">목걸이</span>
-              <span class="thumb-toggle" role="button" tabindex="0" aria-pressed="false" data-src="assets/products/33-tigereye-bracelet.jpg" data-alt="천연 호안석 6mm 크리스탈 팔찌 블랙 미러 단독컷">팔찌</span>
-              <span class="thumb-toggle" role="button" tabindex="0" aria-pressed="false" data-src="assets/products/33-tigereye-wear.jpg" data-alt="천연 호안석 6mm 크리스탈 목걸이 베이지 니트 착용컷">착용컷</span>
+        <article class="card" data-cat="necklace">
+          <a class="card-main" href="https://smartstore.naver.com/damua_shop/products/13933151690" target="_blank" rel="noopener" aria-label="전복 자개 상품 보기 (네이버 스마트스토어)">
+            <span class="thumb"><img src="assets/products/03-abalone-flower-60cm.jpg" alt="피콕 진주 전복 자개 꽃 펜던트 60cm 롱 목걸이" width="800" height="800" loading="eager" decoding="async"></span>
+            <span class="card-body">
+              <span class="card-name">전복 자개 꽃 펜던트 롱 목걸이</span>
+              <span class="card-spec">8mm 피콕 · 60cm · 자개 4cm</span>
+              <span class="card-price">68,000<em>원</em></span>
             </span>
-          </span>
-          <span class="card-body">
-            <span class="card-name">선별 샤토얀시 천연 호안석 크리스탈 목걸이 · 팔찌</span>
-            <span class="card-spec">천연 호안석 6mm · 컷팅 크리스탈 2mm · 925 실버 붕어고리 목걸이 40·42·45cm (47cm↑ 2cm당 +3,000원) · 925 실버 랍스터고리 팔찌 16cm+연장 4cm · 샤토얀시 황금빛 결</span>
-            <span class="card-price card-price-multi">
-              <span>목걸이 42,000<em>원</em></span>
-              <span>팔찌 29,000<em>원</em></span>
-              <span>세트 65,000<em>원</em></span>
-            </span>
-          </span>
-        </a>
+          </a>
+          <div class="card-buy">
+            <a class="buy buy-naver" href="https://smartstore.naver.com/damua_shop/products/13933151690" target="_blank" rel="noopener" aria-label="전복 자개 네이버에서 구매">네이버 구매</a>
+            <a class="buy buy-coupang" href="https://www.coupang.com/np/search?q=%EB%8B%A4%EB%AC%B4%EC%95%84%EC%83%B5%20%EC%A0%84%EB%B3%B5%20%EC%9E%90%EA%B0%9C" target="_blank" rel="noopener" aria-label="전복 자개 쿠팡에서 구매">쿠팡 구매</a>
+          </div>
+        </article>
 
-        <a class="card" data-cat="stone" href="https://smartstore.naver.com/damua_shop" target="_blank" rel="noopener">
-          <span class="thumb">
-            <img src="assets/products/34-lavender-crystal.jpg" alt="파스텔 라벤더 크리스탈 헤마타이트 로즈골드 2mm 미니 패션 목걸이 아이보리 실크 단독컷" width="800" height="800" loading="lazy" decoding="async">
-            <span class="thumb-toggles" role="group" aria-label="상품 이미지 보기">
-              <span class="thumb-toggle is-active" role="button" tabindex="0" aria-pressed="true" data-src="assets/products/34-lavender-crystal.jpg" data-alt="파스텔 라벤더 크리스탈 헤마타이트 로즈골드 2mm 미니 패션 목걸이 아이보리 실크 단독컷">단독컷</span>
-              <span class="thumb-toggle" role="button" tabindex="0" aria-pressed="false" data-src="assets/products/34-lavender-crystal-wear.jpg" data-alt="파스텔 라벤더 크리스탈 헤마타이트 로즈골드 2mm 미니 패션 목걸이 베이지 니트 착용컷">착용컷</span>
+        <article class="card" data-cat="necklace">
+          <a class="card-main" href="https://smartstore.naver.com/damua_shop/products/13933223352" target="_blank" rel="noopener" aria-label="피콕 80cm 상품 보기 (네이버 스마트스토어)">
+            <span class="thumb"><img src="assets/products/04-peacock-80cm-mix.jpg" alt="피콕 진주 80cm 멀티 믹스 롱 목걸이" width="800" height="800" loading="eager" decoding="async"></span>
+            <span class="card-body">
+              <span class="card-name">피콕 진주 80cm 멀티 믹스 롱 목걸이</span>
+              <span class="card-spec">8mm 피콕 · 터키석·토파즈 · 80cm</span>
+              <span class="card-price">65,000<em>원</em></span>
             </span>
-          </span>
-          <span class="card-body">
-            <span class="card-name">파스텔 라벤더 크리스탈 헤마타이트 로즈골드 2mm 미니 패션 목걸이</span>
-            <span class="card-spec">2mm 파스텔 크리스탈 · 3mm 헤마타이트(핑크골드 도금) · 써지컬 스틸(18K 골드 도금) 랍스터고리 · 40·42·44·46cm 동일가 (49cm↑ 3cm당 +2,000원)</span>
-            <span class="card-price">19,000<em>원</em></span>
-          </span>
-        </a>
+          </a>
+          <div class="card-buy">
+            <a class="buy buy-naver" href="https://smartstore.naver.com/damua_shop/products/13933223352" target="_blank" rel="noopener" aria-label="피콕 80cm 네이버에서 구매">네이버 구매</a>
+            <a class="buy buy-coupang" href="https://www.coupang.com/np/search?q=%EB%8B%A4%EB%AC%B4%EC%95%84%EC%83%B5%2080cm" target="_blank" rel="noopener" aria-label="피콕 80cm 쿠팡에서 구매">쿠팡 구매</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="necklace">
+          <a class="card-main" href="https://smartstore.naver.com/damua_shop/products/13933259711" target="_blank" rel="noopener" aria-label="로열블루 목걸이 상품 보기 (네이버 스마트스토어)">
+            <span class="thumb"><img src="assets/products/05-royalblue-10mm-necklace.jpg" alt="10mm 로열 블루 고광택 크리스탈 진주 목걸이" width="800" height="800" loading="lazy" decoding="async"></span>
+            <span class="card-body">
+              <span class="card-name">10mm 로열 블루 진주 목걸이</span>
+              <span class="card-spec">10mm · 40cm 기본 (5cm당 +5,000원)</span>
+              <span class="card-price">45,000<em>원</em></span>
+            </span>
+          </a>
+          <div class="card-buy">
+            <a class="buy buy-naver" href="https://smartstore.naver.com/damua_shop/products/13933259711" target="_blank" rel="noopener" aria-label="로열블루 목걸이 네이버에서 구매">네이버 구매</a>
+            <a class="buy buy-coupang" href="https://www.coupang.com/np/search?q=%EB%8B%A4%EB%AC%B4%EC%95%84%EC%83%B5%20%EB%A1%9C%EC%97%B4%EB%B8%94%EB%A3%A8%20%EB%AA%A9%EA%B1%B8%EC%9D%B4" target="_blank" rel="noopener" aria-label="로열블루 목걸이 쿠팡에서 구매">쿠팡 구매</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="necklace">
+          <a class="card-main" href="https://smartstore.naver.com/damua_shop/products/13913661160" target="_blank" rel="noopener" aria-label="8mm 8컬러 상품 보기 (네이버 스마트스토어)">
+            <span class="thumb">
+              <img src="assets/products/10.jpg" alt="8mm 8컬러 크리스탈 진주 목걸이 착용컷" width="800" height="800" loading="lazy" decoding="async">
+              <span class="thumb-toggles" role="group" aria-label="상품 이미지 보기">
+                <span class="thumb-toggle is-active" role="button" tabindex="0" aria-pressed="true" data-src="assets/products/10.jpg" data-alt="8mm 8컬러 크리스탈 진주 목걸이 착용컷">착용컷</span>
+                <span class="thumb-toggle" role="button" tabindex="0" aria-pressed="false" data-src="assets/products/10-colors.jpg" data-alt="8mm 8컬러 크리스탈 진주 목걸이 8컬러 안내 (1~8번)">8컬러 보기</span>
+              </span>
+            </span>
+            <span class="card-body">
+              <span class="card-name">8mm 8컬러 크리스탈 진주 목걸이</span>
+              <span class="card-spec">8mm · 8컬러(1~8번) · 40cm 기본</span>
+              <span class="card-price">41,000<em>원</em></span>
+            </span>
+          </a>
+          <div class="card-buy">
+            <a class="buy buy-naver" href="https://smartstore.naver.com/damua_shop/products/13913661160" target="_blank" rel="noopener" aria-label="8mm 8컬러 네이버에서 구매">네이버 구매</a>
+            <a class="buy buy-coupang" href="https://www.coupang.com/vp/products/9856687895" target="_blank" rel="noopener" aria-label="8mm 8컬러 쿠팡에서 구매">쿠팡 구매</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="bracelet">
+          <a class="card-main" href="https://smartstore.naver.com/damua_shop/products/13933267903" target="_blank" rel="noopener" aria-label="로열블루 팔찌 상품 보기 (네이버 스마트스토어)">
+            <span class="thumb"><img src="assets/products/06-royalblue-10mm-bracelet.jpg" alt="10mm 로열 블루 고광택 크리스탈 진주 데일리 팔찌 착용컷" width="800" height="800" loading="lazy" decoding="async"></span>
+            <span class="card-body">
+              <span class="card-name">10mm 로열 블루 진주 데일리 팔찌</span>
+              <span class="card-spec">10mm · 14.5~16 / 16.5~17.5 / 18~19cm</span>
+              <span class="card-price">19,000<em>원</em></span>
+            </span>
+          </a>
+          <div class="card-buy">
+            <a class="buy buy-naver" href="https://smartstore.naver.com/damua_shop/products/13933267903" target="_blank" rel="noopener" aria-label="로열블루 팔찌 네이버에서 구매">네이버 구매</a>
+            <a class="buy buy-coupang" href="https://www.coupang.com/vp/products/9867083676" target="_blank" rel="noopener" aria-label="로열블루 팔찌 쿠팡에서 구매">쿠팡 구매</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="bracelet">
+          <a class="card-main" href="https://smartstore.naver.com/damua_shop/products/13927670460" target="_blank" rel="noopener" aria-label="물고기 팔찌 상품 보기 (네이버 스마트스토어)">
+            <span class="thumb"><img src="assets/products/07-fish-4mm-bracelet.jpg" alt="4mm 크리스탈 진주 물고기 데일리 팔찌" width="800" height="800" loading="lazy" decoding="async"></span>
+            <span class="card-body">
+              <span class="card-name">4mm 진주 물고기 데일리 팔찌</span>
+              <span class="card-spec">4mm · 재물·행운 · 골드 도금 포인트</span>
+              <span class="card-price">16,000<em>원</em></span>
+            </span>
+          </a>
+          <div class="card-buy">
+            <a class="buy buy-naver" href="https://smartstore.naver.com/damua_shop/products/13927670460" target="_blank" rel="noopener" aria-label="물고기 팔찌 네이버에서 구매">네이버 구매</a>
+            <a class="buy buy-coupang" href="https://www.coupang.com/vp/products/9864555311" target="_blank" rel="noopener" aria-label="물고기 팔찌 쿠팡에서 구매">쿠팡 구매</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="stone">
+          <a class="card-main" href="https://smartstore.naver.com/damua_shop/products/13933315793" target="_blank" rel="noopener" aria-label="호안석 반야심경 상품 보기 (네이버 스마트스토어)">
+            <span class="thumb"><img src="assets/products/09-sutra-tigereye-bracelet.jpg" alt="천연 호안석 반야심경 925 실버 팔찌" width="800" height="800" loading="lazy" decoding="async"></span>
+            <span class="card-body">
+              <span class="card-name">호안석 반야심경 925 실버 팔찌</span>
+              <span class="card-spec">6mm 10알·8mm 5알 · 925 실버 링</span>
+              <span class="card-price">26,800<em>원</em></span>
+            </span>
+          </a>
+          <div class="card-buy">
+            <a class="buy buy-naver" href="https://smartstore.naver.com/damua_shop/products/13933315793" target="_blank" rel="noopener" aria-label="호안석 반야심경 네이버에서 구매">네이버 구매</a>
+            <a class="buy buy-coupang" href="https://www.coupang.com/vp/products/9867093867" target="_blank" rel="noopener" aria-label="호안석 반야심경 쿠팡에서 구매">쿠팡 구매</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="stone">
+          <a class="card-main" href="https://smartstore.naver.com/damua_shop" target="_blank" rel="noopener" aria-label="터키석 32 상품 보기 (네이버 스마트스토어)">
+            <span class="thumb">
+              <img src="assets/products/32-turquoise-pink.jpg" alt="천연 터키석 스트랜드 흑진주 포인트 목걸이 핑크 니트 착용컷" width="800" height="800" loading="lazy" decoding="async">
+              <span class="thumb-toggles" role="group" aria-label="상품 이미지 보기">
+                <span class="thumb-toggle is-active" role="button" tabindex="0" aria-pressed="true" data-src="assets/products/32-turquoise-pink.jpg" data-alt="천연 터키석 스트랜드 흑진주 포인트 목걸이 핑크 니트 착용컷">착용컷</span>
+                <span class="thumb-toggle" role="button" tabindex="0" aria-pressed="false" data-src="assets/products/32-turquoise-studio.jpg" data-alt="아이보리 실크 배경 천연 터키석 흑진주 포인트 목걸이 단독컷">단독컷</span>
+                <span class="thumb-toggle" role="button" tabindex="0" aria-pressed="false" data-src="assets/products/32-turquoise-black.jpg" data-alt="천연 터키석 스트랜드 흑진주 포인트 목걸이 검정 니트 착용컷">블랙착용</span>
+                <span class="thumb-toggle" role="button" tabindex="0" aria-pressed="false" data-src="assets/products/32-turquoise-meaning.jpg" data-alt="터키석·흑진주·문스톤·크리스탈 의미 카드">의미카드</span>
+              </span>
+            </span>
+            <span class="card-body">
+              <span class="card-name">행운 수호 천연 터키석 흑진주 포인트 목걸이</span>
+              <span class="card-spec">터키석 3mm · 흑진주 8mm · 925 실버 마그넷 · 37.5~42cm (44cm↑ 3cm당 +3,000원)</span>
+              <span class="card-price">38,000<em>원</em></span>
+            </span>
+          </a>
+          <div class="card-buy">
+            <a class="buy buy-naver" href="https://smartstore.naver.com/damua_shop" target="_blank" rel="noopener" aria-label="터키석 32 네이버에서 구매">네이버 구매</a>
+            <a class="buy buy-coupang" href="https://www.coupang.com/vp/products/9877978022" target="_blank" rel="noopener" aria-label="터키석 32 쿠팡에서 구매">쿠팡 구매</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="stone">
+          <a class="card-main" href="https://smartstore.naver.com/damua_shop" target="_blank" rel="noopener" aria-label="호안석 세트 33 상품 보기 (네이버 스마트스토어)">
+            <span class="thumb">
+              <img src="assets/products/33-tigereye-set.jpg" alt="천연 호안석 6mm 크리스탈 목걸이·팔찌 세트 실버 배경 컷" width="800" height="800" loading="lazy" decoding="async">
+              <span class="thumb-toggles" role="group" aria-label="상품 이미지 보기">
+                <span class="thumb-toggle is-active" role="button" tabindex="0" aria-pressed="true" data-src="assets/products/33-tigereye-set.jpg" data-alt="천연 호안석 6mm 크리스탈 목걸이·팔찌 세트 실버 배경 컷">세트컷</span>
+                <span class="thumb-toggle" role="button" tabindex="0" aria-pressed="false" data-src="assets/products/33-tigereye-necklace.jpg" data-alt="천연 호안석 6mm 크리스탈 목걸이 블랙 미러 단독컷">목걸이</span>
+                <span class="thumb-toggle" role="button" tabindex="0" aria-pressed="false" data-src="assets/products/33-tigereye-bracelet.jpg" data-alt="천연 호안석 6mm 크리스탈 팔찌 블랙 미러 단독컷">팔찌</span>
+                <span class="thumb-toggle" role="button" tabindex="0" aria-pressed="false" data-src="assets/products/33-tigereye-wear.jpg" data-alt="천연 호안석 6mm 크리스탈 목걸이 베이지 니트 착용컷">착용컷</span>
+              </span>
+            </span>
+            <span class="card-body">
+              <span class="card-name">선별 샤토얀시 천연 호안석 크리스탈 목걸이 · 팔찌</span>
+              <span class="card-spec">천연 호안석 6mm · 컷팅 크리스탈 2mm · 925 실버 붕어고리 목걸이 40·42·45cm (47cm↑ 2cm당 +3,000원) · 925 실버 랍스터고리 팔찌 16cm+연장 4cm · 샤토얀시 황금빛 결</span>
+              <span class="card-price card-price-multi">
+                <span>목걸이 42,000<em>원</em></span>
+                <span>팔찌 29,000<em>원</em></span>
+                <span>세트 65,000<em>원</em></span>
+              </span>
+            </span>
+          </a>
+          <div class="card-buy">
+            <a class="buy buy-naver" href="https://smartstore.naver.com/damua_shop" target="_blank" rel="noopener" aria-label="호안석 세트 33 네이버에서 구매">네이버 구매</a>
+            <a class="buy buy-coupang" href="https://www.coupang.com/np/search?q=%EB%8B%A4%EB%AC%B4%EC%95%84%EC%83%B5%20%ED%98%B8%EC%95%88%EC%84%9D%20%EC%84%B8%ED%8A%B8" target="_blank" rel="noopener" aria-label="호안석 세트 33 쿠팡에서 구매">쿠팡 구매</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="stone">
+          <a class="card-main" href="https://smartstore.naver.com/damua_shop" target="_blank" rel="noopener" aria-label="라벤더 34 상품 보기 (네이버 스마트스토어)">
+            <span class="thumb">
+              <img src="assets/products/34-lavender-crystal.jpg" alt="파스텔 라벤더 크리스탈 헤마타이트 로즈골드 2mm 미니 패션 목걸이 아이보리 실크 단독컷" width="800" height="800" loading="lazy" decoding="async">
+              <span class="thumb-toggles" role="group" aria-label="상품 이미지 보기">
+                <span class="thumb-toggle is-active" role="button" tabindex="0" aria-pressed="true" data-src="assets/products/34-lavender-crystal.jpg" data-alt="파스텔 라벤더 크리스탈 헤마타이트 로즈골드 2mm 미니 패션 목걸이 아이보리 실크 단독컷">단독컷</span>
+                <span class="thumb-toggle" role="button" tabindex="0" aria-pressed="false" data-src="assets/products/34-lavender-crystal-wear.jpg" data-alt="파스텔 라벤더 크리스탈 헤마타이트 로즈골드 2mm 미니 패션 목걸이 베이지 니트 착용컷">착용컷</span>
+              </span>
+            </span>
+            <span class="card-body">
+              <span class="card-name">파스텔 라벤더 크리스탈 헤마타이트 로즈골드 2mm 미니 패션 목걸이</span>
+              <span class="card-spec">2mm 파스텔 크리스탈 · 3mm 헤마타이트(핑크골드 도금) · 써지컬 스틸(18K 골드 도금) 랍스터고리 · 40·42·44·46cm 동일가 (49cm↑ 3cm당 +2,000원)</span>
+              <span class="card-price">19,000<em>원</em></span>
+            </span>
+          </a>
+          <div class="card-buy">
+            <a class="buy buy-naver" href="https://smartstore.naver.com/damua_shop" target="_blank" rel="noopener" aria-label="라벤더 34 네이버에서 구매">네이버 구매</a>
+            <a class="buy buy-coupang" href="https://www.coupang.com/np/search?q=%EB%8B%A4%EB%AC%B4%EC%95%84%EC%83%B5%20%ED%8C%8C%EC%8A%A4%ED%85%94%20%EB%9D%BC%EB%B2%A4%EB%8D%94" target="_blank" rel="noopener" aria-label="라벤더 34 쿠팡에서 구매">쿠팡 구매</a>
+          </div>
+        </article>
 
       </div>
 
-      <p class="price-note">표시 가격은 네이버 스마트스토어 판매가 기준이며, 옵션과 할인에 따라 달라질 수 있습니다.</p>
+      <p class="price-note">표시 가격은 네이버 스마트스토어 판매가 기준이며, 쿠팡 판매가·옵션·할인에 따라 달라질 수 있습니다.</p>
     </div>
   </section>
 

@@ -101,4 +101,80 @@
       });
     });
   });
+  /* 상단 배너 슬라이드 (2장) */
+  var heroTrack = document.getElementById('hero-track');
+  var heroDots = Array.prototype.slice.call(document.querySelectorAll('.hero-dot'));
+  if (heroTrack && heroDots.length) {
+    var heroIndex = 0;
+    var heroTimer = null;
+    var heroCount = heroDots.length;
+
+    function heroSetActive(i) {
+      heroIndex = i;
+      heroDots.forEach(function (d, n) {
+        var on = n === i;
+        d.classList.toggle('is-active', on);
+        d.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
+    function heroGo(i, smooth) {
+      if (i < 0) i = heroCount - 1;
+      if (i >= heroCount) i = 0;
+      heroSetActive(i);
+      heroTrack.scrollTo({ left: i * heroTrack.clientWidth, behavior: smooth === false ? 'auto' : 'smooth' });
+    }
+
+    heroDots.forEach(function (d, n) {
+      d.addEventListener('click', function () {
+        heroGo(n);
+        heroStop();
+      });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-hero]'), function (b) {
+      if (b.classList.contains('hero-dot')) return;
+      b.addEventListener('click', function () {
+        heroGo(heroIndex + (b.getAttribute('data-hero') === 'next' ? 1 : -1));
+        heroStop();
+      });
+    });
+
+    var heroTick = null;
+    heroTrack.addEventListener('scroll', function () {
+      if (heroTick) return;
+      heroTick = window.setTimeout(function () {
+        heroTick = null;
+        var w = heroTrack.clientWidth || 1;
+        var i = Math.round(heroTrack.scrollLeft / w);
+        if (i !== heroIndex && i >= 0 && i < heroCount) heroSetActive(i);
+      }, 90);
+    });
+
+    function heroStart() {
+      if (heroTimer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      heroTimer = window.setInterval(function () {
+        if (document.hidden) return;
+        heroGo(heroIndex + 1);
+      }, 7000);
+    }
+    function heroStop() {
+      if (heroTimer) {
+        window.clearInterval(heroTimer);
+        heroTimer = null;
+      }
+    }
+
+    var heroEl = heroTrack.parentNode;
+    ['mouseenter', 'focusin'].forEach(function (ev) {
+      heroEl.addEventListener(ev, heroStop);
+    });
+    heroTrack.addEventListener('touchstart', heroStop, { passive: true });
+    window.addEventListener('resize', function () {
+      heroTrack.scrollTo({ left: heroIndex * heroTrack.clientWidth, behavior: 'auto' });
+    });
+
+    heroGo(0, false);
+    heroStart();
+  }
 })();

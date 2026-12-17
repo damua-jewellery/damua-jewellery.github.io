@@ -92,24 +92,37 @@ h1,h2,p{margin:0}
 .mobile-links{margin-top:12px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:10px}
 .mobile-links a{font-size:13px;color:var(--sub)}
 
-/* ---------- thin hero band ---------- */
-.band{
-  background:linear-gradient(104deg,#fdfbf7 0%,#f6efe4 48%,#f9f5ee 100%);
-  border-bottom:1px solid var(--line);
+/* ---------- hero banner slider ---------- */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.band{background:#fff;border-bottom:1px solid var(--line)}
+.hero{position:relative;max-width:1920px;margin:0 auto;background:#f7f2ea}
+.hero-track{
+  display:flex;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  scrollbar-width:none;-ms-overflow-style:none;
 }
-.band-inner{
-  max-width:var(--wrap);margin:0 auto;padding:32px 32px 34px;
-  display:flex;flex-direction:column;align-items:center;text-align:center;gap:0;
+.hero-track::-webkit-scrollbar{display:none}
+.hero-track:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.hero-slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;aspect-ratio:1920/400}
+.hero-slide img{width:100%;height:100%;object-fit:cover}
+.hero-arrow{
+  position:absolute;top:calc(50% - 30px);z-index:2;
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.86);border:1px solid rgba(34,32,30,.08);
+  color:#3b3630;opacity:0;
+  transition:background .18s,opacity .18s;
 }
-.band-eyebrow{
-  font-size:10.5px;letter-spacing:.34em;color:#a08a6b;margin-bottom:12px;
-}
-.band-title{
-  font-family:var(--serif);font-weight:600;
-  font-size:27px;line-height:1.35;letter-spacing:-0.02em;
-}
-.band-sub{margin-top:9px;font-size:13px;color:#6f675e;letter-spacing:.02em}
-.band-actions{margin-top:20px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.hero-arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hero:hover .hero-arrow,.hero-arrow:focus-visible{opacity:1}
+.hero-arrow:hover{background:#fff}
+.hero-arrow--prev{left:14px}
+.hero-arrow--next{right:14px}
+.hero-dots{display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 0 13px;background:#fff}
+.hero-dot{width:6px;height:6px;border-radius:999px;background:#d9d2c7;transition:background .18s,width .18s}
+.hero-dot:hover{background:#a89f92}
+.hero-dot.is-active{background:#211f1d;width:16px}
+.band-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:0 32px 22px;background:#fff}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;
   height:40px;padding:0 22px;border-radius:999px;
@@ -135,7 +148,20 @@ h1,h2,p{margin:0}
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   gap:40px 26px;padding-top:30px;
 }
-.card{display:block;position:relative}
+.card{display:flex;flex-direction:column;position:relative}
+.card-main{display:block;min-width:0}
+.card-buy{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:11px}
+.buy{
+  display:inline-flex;align-items:center;justify-content:center;
+  height:34px;min-width:0;padding:0 6px;border-radius:4px;
+  font-size:12px;font-weight:600;letter-spacing:-0.01em;white-space:nowrap;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.buy-naver{background:#211f1d;color:#fff}
+.buy-naver:hover{background:#3a3633}
+.buy-coupang{background:#fff;border:1px solid #dcd6cc;color:#3b3630}
+.buy-coupang:hover{border-color:#b9ac9a;background:#faf7f2}
+.buy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .thumb{
   display:block;position:relative;overflow:hidden;background:var(--tint);
   aspect-ratio:1/1;
@@ -223,12 +249,10 @@ h1,h2,p{margin:0}
   .cat-nav,.header-util{display:none}
   .menu-toggle{display:block}
 
-  .band-inner{padding:28px 20px 30px}
-  .band-title{font-size:21px}
-  .band-sub{font-size:12px;margin-top:7px}
-  .band-eyebrow{font-size:9.5px;letter-spacing:.3em;margin-bottom:10px}
-  .band-actions{margin-top:16px;width:100%}
+  .band-actions{padding:0 18px 16px;gap:6px}
   .btn{height:38px;font-size:13px;flex:1 1 0;padding:0 12px}
+  .hero-dots{padding:9px 0 10px}
+  .hero-arrow{display:none}
 
   .collection{padding:30px 0 4px}
   .sec-head{padding-bottom:13px}
@@ -242,6 +266,8 @@ h1,h2,p{margin:0}
   .card-price-multi em{font-size:10px}
   .thumb-toggles{right:6px;bottom:6px;gap:3px;max-width:calc(100% - 12px)}
   .thumb-toggle{padding:3px 5px;font-size:9px}
+  .card-buy{gap:4px;margin-top:8px}
+  .buy{height:30px;font-size:10.5px;padding:0 3px;border-radius:3px}
   .price-note{font-size:11px;text-align:left;line-height:1.55}
 
   .promise-list{gap:10px 14px;padding-top:14px;padding-bottom:14px;justify-content:flex-start}

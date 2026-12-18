@@ -226,6 +226,63 @@ h1,h2,p{margin:0}
 }
 .promise-list em{font-style:normal;color:#948d83;font-size:11.5px}
 
+/* ---------- inquiry ---------- */
+.inquiry{
+  margin-top:34px;padding:64px 0 72px;
+  background:#fcfaf6;border-top:1px solid var(--line);
+  scroll-margin-top:84px;
+}
+.inq-layout{
+  display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);
+  gap:56px;align-items:start;max-width:1040px;margin:0 auto;
+}
+.inq-eyebrow{font-size:12px;font-weight:700;letter-spacing:.28em;color:var(--accent)}
+.inq-title{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.3;letter-spacing:-0.01em;color:#211f1d;margin-top:10px}
+.inq-rule{display:block;width:28px;height:2px;background:var(--accent);margin:20px 0}
+.inq-lead{font-size:14.5px;line-height:1.75;color:#5c564e;word-break:keep-all}
+.inq-direct{margin-top:24px;font-size:12.5px;color:var(--sub)}
+.inq-direct a{font-weight:600;color:#211f1d;border-bottom:1px solid #d8cfc0;padding-bottom:1px;white-space:nowrap}
+.inq-direct a:hover{border-color:var(--accent);color:var(--accent)}
+
+.inq-form{
+  background:#fff;border:1px solid var(--line);border-radius:6px;
+  padding:32px 34px 28px;display:grid;gap:20px;
+  box-shadow:0 12px 30px -24px rgba(60,48,30,.28);
+}
+.inq-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.inq-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.inq-field label{font-size:12.5px;font-weight:600;color:#4c463f;letter-spacing:-0.01em}
+.inq-field label::after{content:" *";color:var(--accent)}
+.inq-field input,.inq-field textarea{
+  width:100%;padding:13px 14px;border:1px solid #ddd5c8;border-radius:4px;
+  background:#fff;color:var(--ink);font:inherit;font-size:16px;line-height:1.5;letter-spacing:-0.01em;
+  -webkit-appearance:none;appearance:none;
+  transition:border-color .18s,box-shadow .18s;
+}
+.inq-field textarea{resize:vertical;min-height:140px}
+.inq-field input::placeholder,.inq-field textarea::placeholder{color:#b0a99e;opacity:1}
+.inq-field input:hover,.inq-field textarea:hover{border-color:#c9beac}
+.inq-field input:focus,.inq-field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(156,124,80,.14)}
+.inq-honey{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.inq-submit{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;height:50px;margin-top:2px;border-radius:999px;
+  background:#211f1d;color:#fff;font-size:15px;font-weight:600;letter-spacing:-0.01em;
+  transition:background .18s,opacity .18s;
+}
+.inq-submit:hover{background:#3a3633}
+.inq-submit:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.inq-submit:disabled{opacity:.55;cursor:default}
+.inq-submit:disabled:hover{background:#211f1d}
+.inq-status{
+  margin:0;padding:13px 15px;border-radius:4px;
+  font-size:13.5px;line-height:1.55;text-align:center;word-break:keep-all;
+}
+.inq-status[hidden]{display:none}
+.inq-status.is-success{background:#f1f5ee;border:1px solid #cfdcc7;color:#3f5b3a}
+.inq-status.is-error{background:#faf1ee;border:1px solid #e6c9c0;color:#9c4433}
+.inq-foot{margin:0;font-size:11.5px;color:#9a948c;text-align:center;line-height:1.5}
+
 /* ---------- footer ---------- */
 .site-footer{padding:34px 0 44px;background:#fff}
 .foot-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -277,6 +334,18 @@ h1,h2,p{margin:0}
   .promise-list{gap:10px 14px;padding-top:14px;padding-bottom:14px;justify-content:flex-start}
   .promise-list li{font-size:11.5px}
   .promise-list em{display:none}
+
+  .inquiry{margin-top:26px;padding:40px 0 46px}
+  .inq-layout{grid-template-columns:minmax(0,1fr);gap:22px}
+  .inq-title{font-size:25px;margin-top:8px}
+  .inq-rule{margin:14px 0}
+  .inq-lead{font-size:13.5px;line-height:1.65}
+  .inq-direct{margin-top:12px;font-size:12px}
+  .inq-form{padding:22px 18px 20px;gap:16px;border-radius:5px}
+  .inq-row{grid-template-columns:1fr;gap:14px}
+  .inq-field input,.inq-field textarea{padding:12px 13px}
+  .inq-field textarea{min-height:126px}
+  .inq-submit{height:48px;font-size:14.5px}
 
   .site-footer{padding:26px 0 34px}
   .foot-top{gap:12px}

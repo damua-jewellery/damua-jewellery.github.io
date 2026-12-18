@@ -199,4 +199,91 @@
     heroGo(0, false);
     heroStart();
   }
+
+  /* 문의하기 폼 (FormSubmit AJAX) */
+  var inquiryForm = document.getElementById('inquiry-form');
+  if (inquiryForm) {
+    var inquiryStatus = document.getElementById('inquiry-status');
+    var inquirySubmit = document.getElementById('inquiry-submit');
+    var inquiryLabel = inquirySubmit ? inquirySubmit.querySelector('.inq-submit-label') : null;
+    var inquiryDefaultLabel = inquiryLabel ? inquiryLabel.textContent : '문의 보내기';
+    var inquirySending = false;
+    var INQUIRY_ENDPOINT = 'https://formsubmit.co/ajax/gim602278@gmail.com';
+    var INQUIRY_SUCCESS = '문의가 정상적으로 접수되었습니다. 확인 후 빠르게 답변드리겠습니다.';
+    var INQUIRY_ERROR = '전송에 실패했습니다. 잠시 후 다시 시도하거나 010-3829-8398로 문의해 주세요.';
+
+    function setInquiryStatus(type, message) {
+      if (!inquiryStatus) return;
+      inquiryStatus.textContent = message || '';
+      inquiryStatus.className = 'inq-status' + (type ? ' is-' + type : '');
+      inquiryStatus.hidden = !message;
+    }
+
+    function endInquirySending() {
+      inquirySending = false;
+      if (inquirySubmit) {
+        inquirySubmit.disabled = false;
+        inquirySubmit.classList.remove('is-loading');
+      }
+      if (inquiryLabel) inquiryLabel.textContent = inquiryDefaultLabel;
+    }
+
+    inquiryForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (inquirySending) return;
+
+      var nameEl = inquiryForm.querySelector('[name="성함"]');
+      var contactEl = inquiryForm.querySelector('[name="연락처 또는 이메일"]');
+      var messageEl = inquiryForm.querySelector('[name="문의 내용"]');
+      var entries = [nameEl, contactEl, messageEl];
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i] && !entries[i].value.trim()) {
+          setInquiryStatus('error', '성함, 연락처 또는 이메일, 문의 내용을 모두 입력해 주세요.');
+          entries[i].focus();
+          return;
+        }
+      }
+
+      var payload = {};
+      new FormData(inquiryForm).forEach(function (value, key) {
+        payload[key] = typeof value === 'string' ? value.trim() : value;
+      });
+      if (!payload._honey) delete payload._honey;
+
+      inquirySending = true;
+      if (inquirySubmit) {
+        inquirySubmit.disabled = true;
+        inquirySubmit.classList.add('is-loading');
+      }
+      if (inquiryLabel) inquiryLabel.textContent = '전송 중...';
+      setInquiryStatus('', '');
+
+      fetch(INQUIRY_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (body) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            if (body && (body.success === false || body.success === 'false')) {
+              throw new Error('FormSubmit rejected');
+            }
+            return body;
+          });
+        })
+        .then(function () {
+          inquiryForm.reset();
+          setInquiryStatus('success', INQUIRY_SUCCESS);
+          endInquirySending();
+        })
+        .catch(function () {
+          setInquiryStatus('error', INQUIRY_ERROR);
+          endInquirySending();
+        });
+    });
+  }
 })();

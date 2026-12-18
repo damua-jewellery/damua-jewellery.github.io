@@ -223,6 +223,15 @@
     return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
   }
 
+  /* 지금 이 기기에 맞는 딱 2줄 안내 */
+  var SHORTCUT_STEPS = {
+    inapp: ['오른쪽 위 [⋮] 누르기', "'브라우저로 열기' 누른 뒤 바로가기 버튼 다시 누르기"],
+    android: ['오른쪽 위 [⋮] (또는 [≡]) 누르기', "'홈 화면에 추가' → '추가' 누르면 끝!"],
+    ios: ['아래 공유 버튼 [□↑] 누르기', "'홈 화면에 추가' → '추가' 누르면 끝!"],
+    pc: ['주소창 오른쪽 설치 아이콘 누르기', "'설치' 누르면 끝!"]
+  };
+  var SHORTCUT_DEVICE_LABELS = { android: '안드로이드', ios: '아이폰 Safari', pc: 'PC' };
+
   function detectShortcutEnv() {
     var ua = navigator.userAgent || '';
     var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -230,9 +239,12 @@
     var tiktok = /TikTok|musical_ly|BytedanceWebview|Bytedance|trill|aweme/i.test(ua);
     var instagram = /Instagram/i.test(ua);
     var kakao = /KAKAOTALK/i.test(ua);
-    var otherInApp = /Instagram|FBAN|FBAV|Line\/|KAKAOTALK|NAVER\(inapp|DaumApps|Twitter/i.test(ua);
-    var inApp = tiktok || otherInApp;
-    var inAppName = tiktok ? '틱톡' : (instagram ? '인스타그램' : (kakao ? '카카오톡' : ''));
+    var pickle = /Pickle/i.test(ua);
+    var knownInApp = /Instagram|FBAN|FBAV|Line\/|KAKAOTALK|NAVER\(inapp|DaumApps|Twitter|Pickle/i.test(ua);
+    var androidWebView = android && /;\s*wv\)/.test(ua);
+    var iosWebView = ios && /AppleWebKit/i.test(ua) && !/Safari\//i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
+    var inApp = tiktok || knownInApp || androidWebView || iosWebView;
+    var inAppName = tiktok ? '틱톡' : (instagram ? '인스타그램' : (kakao ? '카카오톡' : (pickle ? '피클' : '')));
     var device = inApp ? 'inapp' : (ios ? 'ios' : (android ? 'android' : 'pc'));
     return { ios: ios, android: android, inApp: inApp, inAppName: inAppName, tiktok: tiktok, device: device };
   }
@@ -253,31 +265,26 @@
   function prepareShortcutModal() {
     var env = detectShortcutEnv();
     var notice = document.getElementById('sc-notice');
-    var badge = document.getElementById('sc-inapp-badge');
-    var guide = document.getElementById('sc-guide');
-    if (badge) badge.textContent = env.tiktok ? '틱톡 앱 안' : (env.inAppName ? env.inAppName + ' 앱 안' : '앱 안 브라우저');
-
-    var steps = guide ? Array.prototype.slice.call(guide.querySelectorAll('.sc-step')) : [];
-    steps.forEach(function (li) {
-      var on = li.getAttribute('data-device') === env.device;
-      li.classList.toggle('is-current', on);
-      var now = li.querySelector('.sc-now');
-      if (now) now.hidden = !on;
-    });
-    if (guide) {
-      var current = guide.querySelector('.sc-step.is-current');
-      if (current && current.parentNode === guide) guide.insertBefore(current, guide.firstChild);
-    }
+    var card = document.getElementById('sc-card');
+    var deviceLabel = document.getElementById('sc-device');
+    var step1 = document.getElementById('sc-step-1');
+    var step2 = document.getElementById('sc-step-2');
+    var steps = SHORTCUT_STEPS[env.device] || SHORTCUT_STEPS.pc;
+    var label = env.device === 'inapp'
+      ? (env.inAppName ? env.inAppName + ' 앱 안' : '앱 안 브라우저')
+      : (SHORTCUT_DEVICE_LABELS[env.device] || 'PC');
+    if (deviceLabel) deviceLabel.textContent = '지금 이 기기 · ' + label;
+    if (step1) step1.textContent = steps[0];
+    if (step2) step2.textContent = steps[1];
 
     if (notice) {
-      if (env.inApp) {
-        notice.innerHTML = '지금은 <strong>' + (env.inAppName || '앱') + ' 앱 안 브라우저</strong>에서 보고 있어요.<br>먼저 오른쪽 위 <strong>⋮ → 브라우저로 열기</strong>를 눌러 주세요.';
+      if (shortcutInstalled || isStandaloneMode()) {
+        notice.textContent = '✅ 이미 다무아샵을 앱처럼 열고 있어요.';
         notice.hidden = false;
-      } else if (shortcutInstalled || isStandaloneMode()) {
-        notice.innerHTML = '✅ 이미 다무아샵을 홈 화면에서 앱처럼 열고 있어요.';
-        notice.hidden = false;
+        if (card) card.hidden = true;
       } else {
         notice.hidden = true;
+        if (card) card.hidden = false;
       }
     }
   }

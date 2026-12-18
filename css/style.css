@@ -133,13 +133,13 @@ h1,h2,p{margin:0}
 }
 @media (prefers-reduced-motion:reduce){.btn-shortcut{animation:none}}
 
-/* ---------- 📲 바로가기 추가 안내 팝업 ---------- */
+/* ---------- 📲 바로가기 추가 안내 팝업 (지금 이 기기 2줄 초간단) ---------- */
 .sc-modal{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:18px}
 .sc-modal[hidden]{display:none}
 .sc-backdrop{position:absolute;inset:0;background:rgba(14,11,9,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 .sc-dialog{
-  position:relative;z-index:1;width:min(430px,100%);max-height:min(92vh,780px);overflow-y:auto;
-  background:#fbf8f2;border:1px solid #d9c8aa;border-radius:20px;
+  position:relative;z-index:1;width:min(410px,100%);max-height:92vh;overflow-y:auto;
+  background:#fbf8f2;border:1px solid #d9c8aa;border-radius:22px;
   box-shadow:0 30px 70px -24px rgba(10,8,6,.6);
   animation:sc-pop .22s ease-out;
   -webkit-overflow-scrolling:touch;
@@ -155,54 +155,43 @@ h1,h2,p{margin:0}
 .sc-close:hover{background:rgba(255,255,255,.2)}
 .sc-close:focus-visible{outline:2px solid #e8cb8a;outline-offset:2px}
 .sc-head{
-  padding:26px 24px 22px;text-align:center;
+  padding:22px 22px 16px;text-align:center;
   background:linear-gradient(168deg,#221b15 0%,#15110e 100%);
-  border-bottom:1.5px solid #c6a15b;border-radius:19px 19px 0 0;
+  border-bottom:1.5px solid #c6a15b;border-radius:21px 21px 0 0;
   color:#f5ead6;
 }
 .sc-app-icon{
-  width:76px;height:76px;margin:0 auto 12px;border-radius:18px;
+  width:64px;height:64px;margin:0 auto 10px;border-radius:15px;
   box-shadow:0 0 0 1.5px rgba(232,203,138,.75),0 12px 24px -12px rgba(0,0,0,.7);
 }
-.sc-eyebrow{margin:0;font-size:10.5px;font-weight:700;letter-spacing:.24em;color:#c6a15b}
-.sc-title{margin:7px 0 0;font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.34;letter-spacing:-0.01em;color:#fbf1dc}
-.sc-desc{margin:9px auto 0;max-width:300px;font-size:12.5px;line-height:1.55;color:#dcc59a;word-break:keep-all}
-.sc-body{padding:16px 18px 18px}
+.sc-title{margin:0;font-family:var(--serif);font-size:20px;font-weight:600;line-height:1.3;letter-spacing:-0.01em;color:#fbf1dc}
+.sc-body{padding:15px 15px 17px}
 .sc-notice{
-  margin:0 0 12px;padding:11px 13px;border-radius:10px;
+  margin:0 0 10px;padding:12px 13px;border-radius:12px;
   background:#f7efdf;border:1.5px solid #c6a15b;color:#4a3212;
-  font-size:12.5px;font-weight:700;line-height:1.55;word-break:keep-all;
+  font-size:14px;font-weight:700;line-height:1.55;word-break:keep-all;text-align:center;
 }
-.sc-notice strong{color:#7a1414}
-.sc-guide{display:grid;gap:9px}
-.sc-step{
-  padding:11px 13px;border:1px solid #e4d8c4;border-radius:12px;background:#fff;
+.sc-card{
+  padding:16px 15px 18px;border-radius:16px;background:#fff;
+  border:1.5px solid #c6a15b;
+  box-shadow:0 10px 24px -16px rgba(120,88,40,.55);
 }
-.sc-step.is-current{background:#f8f1e3;border:1.5px solid #c6a15b;box-shadow:0 6px 16px -12px rgba(120,88,40,.55)}
-.sc-step-head{display:flex;align-items:center;gap:6px;margin-bottom:5px}
-.sc-badge{
-  display:inline-flex;align-items:center;height:21px;padding:0 9px;border-radius:999px;
-  background:#211f1d;color:#f5ead6;font-size:11px;font-weight:700;letter-spacing:.02em;
+.sc-card[hidden]{display:none}
+.sc-device{
+  display:inline-flex;align-items:center;height:24px;padding:0 10px;margin:0 0 12px;border-radius:999px;
+  background:linear-gradient(180deg,#e0bd7a 0%,#c6a15b 100%);color:#1a1408;
+  font-size:12px;font-weight:800;letter-spacing:.01em;white-space:nowrap;
 }
-.sc-step.is-current .sc-badge{background:linear-gradient(180deg,#e0bd7a 0%,#c6a15b 100%);color:#1a1408}
-.sc-now{
-  display:inline-flex;align-items:center;height:19px;padding:0 7px;border-radius:999px;
-  background:#fff;border:1px solid #c6a15b;color:#7a5a20;font-size:10.5px;font-weight:700;
-}
-.sc-now[hidden]{display:none}
-.sc-step-text{display:flex;align-items:flex-start;gap:6px;margin:0;font-size:12.5px;line-height:1.5;color:#3d372f;word-break:keep-all}
-.sc-step-text + .sc-step-text{margin-top:3px}
-.sc-step-text strong{color:#211f1d;font-weight:700}
-.sc-step-num{
-  flex:0 0 16px;width:16px;height:16px;margin-top:1px;border-radius:999px;
+.sc-line{display:flex;align-items:flex-start;gap:10px;margin:0;font-size:19px;font-weight:700;line-height:1.45;letter-spacing:-0.01em;color:#211f1d;word-break:keep-all}
+.sc-line + .sc-line{margin-top:12px;padding-top:12px;border-top:1px dashed #e4d8c4}
+.sc-num{
+  flex:0 0 27px;width:27px;height:27px;margin-top:2px;border-radius:999px;
   display:inline-flex;align-items:center;justify-content:center;
-  background:#efe5d2;color:#6e5026;font-size:10px;font-weight:700;
+  background:#efe5d2;color:#6e5026;font-size:15px;font-weight:800;
 }
-.sc-inline-ico{display:inline-block;width:15px;height:15px;fill:none;stroke:#211f1d;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px}
-.sc-foot-note{margin:13px 2px 0;font-size:11.5px;line-height:1.5;color:#8a8175;text-align:center;word-break:keep-all}
 .sc-ok{
-  display:flex;align-items:center;justify-content:center;width:100%;height:46px;margin-top:12px;
-  border-radius:999px;background:#211f1d;color:#fff;font-size:14px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;width:100%;height:50px;margin-top:12px;
+  border-radius:999px;background:#211f1d;color:#fff;font-size:16px;font-weight:600;
 }
 .sc-ok:hover{background:#3a3633}
 .sc-ok:focus-visible{outline:2px solid #c6a15b;outline-offset:2px}
@@ -442,21 +431,18 @@ body.sc-lock{overflow:hidden}
   .btn{height:38px;font-size:13px;flex:1 1 0;padding:0 12px}
   .btn-shortcut{flex:1 1 100%;order:3;height:43px;font-size:13.5px;padding:0 14px;letter-spacing:-0.02em}
   .sc-modal{padding:12px}
-  .sc-dialog{max-height:92vh;border-radius:18px}
-  .sc-head{padding:17px 16px 13px;border-radius:17px 17px 0 0}
-  .sc-app-icon{width:54px;height:54px;border-radius:13px;margin-bottom:7px}
-  .sc-eyebrow{font-size:9px;letter-spacing:.2em}
-  .sc-title{font-size:18px;margin-top:4px;line-height:1.3}
-  .sc-desc{margin-top:5px;font-size:11.5px;line-height:1.45}
-  .sc-body{padding:11px 12px 13px}
-  .sc-notice{margin-bottom:9px;padding:8px 11px;font-size:11.5px}
-  .sc-guide{gap:7px}
-  .sc-step{padding:8px 11px;border-radius:10px}
-  .sc-step-head{margin-bottom:3px}
-  .sc-step-text{font-size:11.5px;line-height:1.45}
-  .sc-step-text + .sc-step-text{margin-top:2px}
-  .sc-foot-note{margin-top:9px;font-size:10.5px;line-height:1.4}
-  .sc-ok{height:42px;margin-top:9px;font-size:13.5px}
+  .sc-dialog{max-height:94vh;border-radius:20px}
+  .sc-head{padding:18px 18px 14px;border-radius:19px 19px 0 0}
+  .sc-app-icon{width:52px;height:52px;border-radius:12px;margin-bottom:8px}
+  .sc-title{font-size:18px}
+  .sc-body{padding:12px 12px 14px}
+  .sc-notice{padding:10px 11px;font-size:13px}
+  .sc-card{padding:14px 13px 16px;border-radius:14px}
+  .sc-device{height:22px;margin-bottom:10px;font-size:11.5px}
+  .sc-line{gap:8px;font-size:17.5px;line-height:1.45}
+  .sc-line + .sc-line{margin-top:10px;padding-top:10px}
+  .sc-num{flex-basis:25px;width:25px;height:25px;font-size:14px}
+  .sc-ok{height:46px;margin-top:10px;font-size:15px}
   .sc-toast{bottom:18px;padding:10px 16px;font-size:12px}
   .privacy-box{margin:0 18px 18px;padding:11px 12px;font-size:12.5px;line-height:1.5;border-radius:9px}
   .privacy-sub{font-size:11.5px}

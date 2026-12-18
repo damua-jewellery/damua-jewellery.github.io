@@ -1,5 +1,5 @@
 /* 다무아샵 홈페이지 서비스워커 — 홈 화면 추가(앱 설치) + 가벼운 오프라인 대비 */
-var CACHE_NAME = 'damua-shop-v1';
+var CACHE_NAME = 'damua-shop-v2';
 var CORE_ASSETS = [
   './',
   './index.html',

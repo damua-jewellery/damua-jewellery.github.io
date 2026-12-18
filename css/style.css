@@ -113,6 +113,110 @@ h1,h2,p{margin:0}
 .btn-inquiry{border-color:#211f1d;color:#211f1d;background:#fff;font-weight:700}
 .btn-inquiry:hover{background:#211f1d;color:#fff;border-color:#211f1d}
 
+/* ---------- 📲 내 폰에 다무아샵 바로가기 추가 버튼 (다크골드) ---------- */
+.btn-shortcut{
+  position:relative;gap:6px;
+  background:linear-gradient(180deg,#efd39a 0%,#d5b06c 48%,#c09853 100%);
+  color:#1a1408;border:1px solid rgba(255,241,208,.7);font-weight:800;
+  box-shadow:0 7px 18px -9px rgba(120,88,40,.65),inset 0 1px 0 rgba(255,250,230,.65);
+  animation:shortcut-pulse 2.8s ease-out infinite;
+}
+.btn-shortcut:hover{background:linear-gradient(180deg,#f6dda9 0%,#dcb976 48%,#c9a25e 100%);color:#140f05}
+.btn-shortcut:active{transform:translateY(1px)}
+.btn-shortcut:focus-visible{outline:2px solid #9c7c50;outline-offset:2px}
+.btn-shortcut-ico{font-size:15px;line-height:1}
+.btn-shortcut.is-installed{background:linear-gradient(180deg,#f3ead7 0%,#e6d6b6 100%);color:#3b2f1c;animation:none}
+@keyframes shortcut-pulse{
+  0%{box-shadow:0 7px 18px -9px rgba(120,88,40,.65),inset 0 1px 0 rgba(255,250,230,.65),0 0 0 0 rgba(198,161,91,.48)}
+  70%{box-shadow:0 7px 18px -9px rgba(120,88,40,.65),inset 0 1px 0 rgba(255,250,230,.65),0 0 0 9px rgba(198,161,91,0)}
+  100%{box-shadow:0 7px 18px -9px rgba(120,88,40,.65),inset 0 1px 0 rgba(255,250,230,.65),0 0 0 0 rgba(198,161,91,0)}
+}
+@media (prefers-reduced-motion:reduce){.btn-shortcut{animation:none}}
+
+/* ---------- 📲 바로가기 추가 안내 팝업 ---------- */
+.sc-modal{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:18px}
+.sc-modal[hidden]{display:none}
+.sc-backdrop{position:absolute;inset:0;background:rgba(14,11,9,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.sc-dialog{
+  position:relative;z-index:1;width:min(430px,100%);max-height:min(92vh,780px);overflow-y:auto;
+  background:#fbf8f2;border:1px solid #d9c8aa;border-radius:20px;
+  box-shadow:0 30px 70px -24px rgba(10,8,6,.6);
+  animation:sc-pop .22s ease-out;
+  -webkit-overflow-scrolling:touch;
+}
+@keyframes sc-pop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sc-dialog{animation:none}}
+.sc-close{
+  position:absolute;top:12px;right:12px;z-index:2;width:34px;height:34px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.1);border:1px solid rgba(198,161,91,.45);color:#f5ead6;
+}
+.sc-close svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.sc-close:hover{background:rgba(255,255,255,.2)}
+.sc-close:focus-visible{outline:2px solid #e8cb8a;outline-offset:2px}
+.sc-head{
+  padding:26px 24px 22px;text-align:center;
+  background:linear-gradient(168deg,#221b15 0%,#15110e 100%);
+  border-bottom:1.5px solid #c6a15b;border-radius:19px 19px 0 0;
+  color:#f5ead6;
+}
+.sc-app-icon{
+  width:76px;height:76px;margin:0 auto 12px;border-radius:18px;
+  box-shadow:0 0 0 1.5px rgba(232,203,138,.75),0 12px 24px -12px rgba(0,0,0,.7);
+}
+.sc-eyebrow{margin:0;font-size:10.5px;font-weight:700;letter-spacing:.24em;color:#c6a15b}
+.sc-title{margin:7px 0 0;font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.34;letter-spacing:-0.01em;color:#fbf1dc}
+.sc-desc{margin:9px auto 0;max-width:300px;font-size:12.5px;line-height:1.55;color:#dcc59a;word-break:keep-all}
+.sc-body{padding:16px 18px 18px}
+.sc-notice{
+  margin:0 0 12px;padding:11px 13px;border-radius:10px;
+  background:#f7efdf;border:1.5px solid #c6a15b;color:#4a3212;
+  font-size:12.5px;font-weight:700;line-height:1.55;word-break:keep-all;
+}
+.sc-notice strong{color:#7a1414}
+.sc-guide{display:grid;gap:9px}
+.sc-step{
+  padding:11px 13px;border:1px solid #e4d8c4;border-radius:12px;background:#fff;
+}
+.sc-step.is-current{background:#f8f1e3;border:1.5px solid #c6a15b;box-shadow:0 6px 16px -12px rgba(120,88,40,.55)}
+.sc-step-head{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.sc-badge{
+  display:inline-flex;align-items:center;height:21px;padding:0 9px;border-radius:999px;
+  background:#211f1d;color:#f5ead6;font-size:11px;font-weight:700;letter-spacing:.02em;
+}
+.sc-step.is-current .sc-badge{background:linear-gradient(180deg,#e0bd7a 0%,#c6a15b 100%);color:#1a1408}
+.sc-now{
+  display:inline-flex;align-items:center;height:19px;padding:0 7px;border-radius:999px;
+  background:#fff;border:1px solid #c6a15b;color:#7a5a20;font-size:10.5px;font-weight:700;
+}
+.sc-now[hidden]{display:none}
+.sc-step-text{display:flex;align-items:flex-start;gap:6px;margin:0;font-size:12.5px;line-height:1.5;color:#3d372f;word-break:keep-all}
+.sc-step-text + .sc-step-text{margin-top:3px}
+.sc-step-text strong{color:#211f1d;font-weight:700}
+.sc-step-num{
+  flex:0 0 16px;width:16px;height:16px;margin-top:1px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:#efe5d2;color:#6e5026;font-size:10px;font-weight:700;
+}
+.sc-inline-ico{display:inline-block;width:15px;height:15px;fill:none;stroke:#211f1d;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px}
+.sc-foot-note{margin:13px 2px 0;font-size:11.5px;line-height:1.5;color:#8a8175;text-align:center;word-break:keep-all}
+.sc-ok{
+  display:flex;align-items:center;justify-content:center;width:100%;height:46px;margin-top:12px;
+  border-radius:999px;background:#211f1d;color:#fff;font-size:14px;font-weight:600;
+}
+.sc-ok:hover{background:#3a3633}
+.sc-ok:focus-visible{outline:2px solid #c6a15b;outline-offset:2px}
+
+.sc-toast{
+  position:fixed;left:50%;bottom:26px;z-index:130;transform:translateX(-50%);
+  max-width:calc(100vw - 32px);padding:11px 18px;border-radius:999px;
+  background:linear-gradient(180deg,#221b15 0%,#15110e 100%);border:1px solid #c6a15b;color:#f5ead6;
+  font-size:12.5px;font-weight:600;text-align:center;line-height:1.45;word-break:keep-all;
+  box-shadow:0 14px 30px -14px rgba(0,0,0,.6);
+}
+.sc-toast[hidden]{display:none}
+body.sc-lock{overflow:hidden}
+
 /* ---------- 1:1 비공개 문의 강조 박스 ---------- */
 .privacy-box{
   max-width:560px;margin:0 auto 22px;padding:12px 16px;
@@ -336,6 +440,24 @@ h1,h2,p{margin:0}
 
   .band-actions{padding:8px 12px 8px;gap:6px}
   .btn{height:38px;font-size:13px;flex:1 1 0;padding:0 12px}
+  .btn-shortcut{flex:1 1 100%;order:3;height:43px;font-size:13.5px;padding:0 14px;letter-spacing:-0.02em}
+  .sc-modal{padding:12px}
+  .sc-dialog{max-height:92vh;border-radius:18px}
+  .sc-head{padding:17px 16px 13px;border-radius:17px 17px 0 0}
+  .sc-app-icon{width:54px;height:54px;border-radius:13px;margin-bottom:7px}
+  .sc-eyebrow{font-size:9px;letter-spacing:.2em}
+  .sc-title{font-size:18px;margin-top:4px;line-height:1.3}
+  .sc-desc{margin-top:5px;font-size:11.5px;line-height:1.45}
+  .sc-body{padding:11px 12px 13px}
+  .sc-notice{margin-bottom:9px;padding:8px 11px;font-size:11.5px}
+  .sc-guide{gap:7px}
+  .sc-step{padding:8px 11px;border-radius:10px}
+  .sc-step-head{margin-bottom:3px}
+  .sc-step-text{font-size:11.5px;line-height:1.45}
+  .sc-step-text + .sc-step-text{margin-top:2px}
+  .sc-foot-note{margin-top:9px;font-size:10.5px;line-height:1.4}
+  .sc-ok{height:42px;margin-top:9px;font-size:13.5px}
+  .sc-toast{bottom:18px;padding:10px 16px;font-size:12px}
   .privacy-box{margin:0 18px 18px;padding:11px 12px;font-size:12.5px;line-height:1.5;border-radius:9px}
   .privacy-sub{font-size:11.5px}
   .privacy-custom{font-size:12px;margin-bottom:6px;padding-bottom:6px}

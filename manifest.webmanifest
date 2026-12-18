@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "다무아샵 DAMUA SHOP",
+  "short_name": "다무아샵",
+  "description": "고광택 크리스탈 진주 · 천연 원석 · 925 실버 주얼리. 손님맞춤 탄생석·사주 맞춤 주얼리 주문.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf7f2",
+  "theme_color": "#1d1814",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

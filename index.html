@@ -16,7 +16,14 @@
 <meta property="og:image:width" content="800">
 <meta property="og:image:height" content="800">
 <meta property="og:image:alt" content="8mm 8컬러 크리스탈 진주 목걸이">
-<link rel="icon" href="assets/logo.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icons/icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="다무아샵">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -87,6 +94,10 @@
     <div class="band-actions">
       <a class="btn btn-solid" href="https://smartstore.naver.com/damua_shop" target="_blank" rel="noopener">스마트스토어 바로가기</a>
       <a class="btn btn-line btn-inquiry" href="#inquiry">🔒 1:1 비공개 문의하기</a>
+      <button type="button" class="btn btn-shortcut" id="shortcut-add-btn" aria-haspopup="dialog" aria-controls="shortcut-modal">
+        <span class="btn-shortcut-ico" aria-hidden="true">📲</span>
+        <span class="btn-shortcut-label">내 폰에 다무아샵 바로가기 추가</span>
+      </button>
     </div>
     <div class="privacy-box hero-privacy-box">
       <p class="privacy-custom">✨ <strong>나만의 탄생석 · 사주 맞춤 주얼리 주문:</strong> 생일(음력 생일)이나 탄생석을 1:1 비공개 창으로 알려 주시면 어울리는 컬러의 진주·원석으로 제작해 드립니다. 내게 맞는 보석을 지니면 좋은 기운과 함께 하루가 든든해집니다.</p>
@@ -718,6 +729,67 @@
     <p class="foot-copy">© DAMUA SHOP. All rights reserved.</p>
   </div>
 </footer>
+
+<!-- 📲 홈 화면 바로가기(앱 설치) 안내 팝업 -->
+<div class="sc-modal" id="shortcut-modal" hidden>
+  <div class="sc-backdrop" data-shortcut-close></div>
+  <div class="sc-dialog" role="dialog" aria-modal="true" aria-labelledby="sc-title" aria-describedby="sc-desc" tabindex="-1">
+    <button type="button" class="sc-close" data-shortcut-close aria-label="안내 닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+
+    <div class="sc-head">
+      <img class="sc-app-icon" src="assets/icons/icon-192.png" alt="다무아샵 앱 아이콘" width="76" height="76">
+      <p class="sc-eyebrow">HOME SCREEN SHORTCUT</p>
+      <h2 class="sc-title" id="sc-title">내 폰 바탕화면에<br>다무아샵을 추가하세요</h2>
+      <p class="sc-desc" id="sc-desc">한 번 추가하면 앱처럼 아이콘만 눌러 다무아샵을 바로 열 수 있어요.</p>
+    </div>
+
+    <div class="sc-body">
+      <p class="sc-notice" id="sc-notice" hidden></p>
+
+      <ul class="sc-guide" id="sc-guide">
+        <li class="sc-step" data-device="ios">
+          <div class="sc-step-head">
+            <span class="sc-badge">아이폰</span>
+            <span class="sc-now" hidden>지금 이 기기</span>
+          </div>
+          <p class="sc-step-text"><span class="sc-step-num">1</span>화면 아래 <strong>공유 버튼</strong><svg class="sc-inline-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7l4-4 4 4M6 11H5a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7a1 1 0 0 0-1-1h-1"/></svg>을 눌러요</p>
+          <p class="sc-step-text"><span class="sc-step-num">2</span>목록에서 <strong>'홈 화면에 추가'</strong>를 고르고 <strong>'추가'</strong>를 누르면 끝!</p>
+        </li>
+        <li class="sc-step" data-device="android">
+          <div class="sc-step-head">
+            <span class="sc-badge">안드로이드</span>
+            <span class="sc-now" hidden>지금 이 기기</span>
+          </div>
+          <p class="sc-step-text"><span class="sc-step-num">1</span>오른쪽 위 <strong>메뉴 ⋮</strong> (삼성인터넷은 <strong>≡</strong>)를 눌러요</p>
+          <p class="sc-step-text"><span class="sc-step-num">2</span><strong>'홈 화면에 추가'</strong> 또는 <strong>'앱 설치'</strong> → <strong>'추가'</strong>를 누르면 끝!</p>
+        </li>
+        <li class="sc-step" data-device="inapp">
+          <div class="sc-step-head">
+            <span class="sc-badge" id="sc-inapp-badge">틱톡 앱 안</span>
+            <span class="sc-now" hidden>지금 이 기기</span>
+          </div>
+          <p class="sc-step-text"><span class="sc-step-num">1</span>오른쪽 위 <strong>⋮</strong>를 누르고 <strong>'브라우저로 열기'</strong>를 선택해요</p>
+          <p class="sc-step-text"><span class="sc-step-num">2</span>열린 브라우저에서 위 <strong>아이폰·안드로이드</strong> 방법으로 추가하면 끝!</p>
+        </li>
+        <li class="sc-step" data-device="pc">
+          <div class="sc-step-head">
+            <span class="sc-badge">PC</span>
+            <span class="sc-now" hidden>지금 이 기기</span>
+          </div>
+          <p class="sc-step-text"><span class="sc-step-num">1</span>크롬·엣지 <strong>주소창 오른쪽 설치 아이콘</strong>을 눌러요</p>
+          <p class="sc-step-text"><span class="sc-step-num">2</span><strong>'설치'</strong>를 누르면 바탕화면에 앱처럼 바로가기가 생겨요</p>
+        </li>
+      </ul>
+
+      <p class="sc-foot-note">💡 추가한 다무아샵은 진짜 앱처럼 전체 화면으로 열리고, 최신 상품이 항상 그대로 보여요.</p>
+      <button type="button" class="sc-ok" data-shortcut-close>확인</button>
+    </div>
+  </div>
+</div>
+
+<div class="sc-toast" id="shortcut-toast" role="status" aria-live="polite" hidden></div>
 
 <script src="js/main.js"></script>
 </body>

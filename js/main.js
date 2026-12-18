@@ -209,4 +209,169 @@
         });
     });
   }
+
+  /* ---------- 📲 홈 화면 바로가기 추가 (PWA + 기기별 안내) ---------- */
+  var shortcutBtn = document.getElementById('shortcut-add-btn');
+  var shortcutModal = document.getElementById('shortcut-modal');
+  var shortcutToast = document.getElementById('shortcut-toast');
+  var deferredInstallPrompt = null;
+  var shortcutInstalled = false;
+  var shortcutLastFocus = null;
+  var shortcutToastTimer = null;
+
+  function isStandaloneMode() {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  }
+
+  function detectShortcutEnv() {
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var android = /Android/i.test(ua);
+    var tiktok = /TikTok|musical_ly|BytedanceWebview|Bytedance|trill|aweme/i.test(ua);
+    var instagram = /Instagram/i.test(ua);
+    var kakao = /KAKAOTALK/i.test(ua);
+    var otherInApp = /Instagram|FBAN|FBAV|Line\/|KAKAOTALK|NAVER\(inapp|DaumApps|Twitter/i.test(ua);
+    var inApp = tiktok || otherInApp;
+    var inAppName = tiktok ? '틱톡' : (instagram ? '인스타그램' : (kakao ? '카카오톡' : ''));
+    var device = inApp ? 'inapp' : (ios ? 'ios' : (android ? 'android' : 'pc'));
+    return { ios: ios, android: android, inApp: inApp, inAppName: inAppName, tiktok: tiktok, device: device };
+  }
+
+  function showShortcutToast(message) {
+    if (!shortcutToast) return;
+    shortcutToast.textContent = message;
+    shortcutToast.hidden = false;
+    clearTimeout(shortcutToastTimer);
+    shortcutToastTimer = setTimeout(function () { shortcutToast.hidden = true; }, 4200);
+  }
+
+  function setInstalledState() {
+    shortcutInstalled = true;
+    if (shortcutBtn) shortcutBtn.classList.add('is-installed');
+  }
+
+  function prepareShortcutModal() {
+    var env = detectShortcutEnv();
+    var notice = document.getElementById('sc-notice');
+    var badge = document.getElementById('sc-inapp-badge');
+    var guide = document.getElementById('sc-guide');
+    if (badge) badge.textContent = env.tiktok ? '틱톡 앱 안' : (env.inAppName ? env.inAppName + ' 앱 안' : '앱 안 브라우저');
+
+    var steps = guide ? Array.prototype.slice.call(guide.querySelectorAll('.sc-step')) : [];
+    steps.forEach(function (li) {
+      var on = li.getAttribute('data-device') === env.device;
+      li.classList.toggle('is-current', on);
+      var now = li.querySelector('.sc-now');
+      if (now) now.hidden = !on;
+    });
+    if (guide) {
+      var current = guide.querySelector('.sc-step.is-current');
+      if (current && current.parentNode === guide) guide.insertBefore(current, guide.firstChild);
+    }
+
+    if (notice) {
+      if (env.inApp) {
+        notice.innerHTML = '지금은 <strong>' + (env.inAppName || '앱') + ' 앱 안 브라우저</strong>에서 보고 있어요.<br>먼저 오른쪽 위 <strong>⋮ → 브라우저로 열기</strong>를 눌러 주세요.';
+        notice.hidden = false;
+      } else if (shortcutInstalled || isStandaloneMode()) {
+        notice.innerHTML = '✅ 이미 다무아샵을 홈 화면에서 앱처럼 열고 있어요.';
+        notice.hidden = false;
+      } else {
+        notice.hidden = true;
+      }
+    }
+  }
+
+  function openShortcutModal() {
+    if (!shortcutModal) return;
+    shortcutLastFocus = document.activeElement;
+    prepareShortcutModal();
+    shortcutModal.hidden = false;
+    document.body.classList.add('sc-lock');
+    var closeBtn = shortcutModal.querySelector('.sc-close');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeShortcutModal() {
+    if (!shortcutModal || shortcutModal.hidden) return;
+    shortcutModal.hidden = true;
+    document.body.classList.remove('sc-lock');
+    if (shortcutLastFocus && shortcutLastFocus.focus) shortcutLastFocus.focus();
+  }
+
+  if (shortcutBtn && shortcutModal) {
+    shortcutBtn.addEventListener('click', function () {
+      if (deferredInstallPrompt) {
+        var promptEvent = deferredInstallPrompt;
+        deferredInstallPrompt = null;
+        try {
+          promptEvent.prompt();
+          var choice = promptEvent.userChoice;
+          if (choice && choice.then) {
+            choice.then(function (result) {
+              if (result && result.outcome === 'accepted') {
+                setInstalledState();
+                showShortcutToast('📲 바탕화면에 다무아샵 바로가기가 추가되었습니다.');
+              }
+            }).catch(function () {
+              openShortcutModal();
+            });
+          }
+          return;
+        } catch (err) {
+          openShortcutModal();
+          return;
+        }
+      }
+      openShortcutModal();
+    });
+
+    Array.prototype.forEach.call(shortcutModal.querySelectorAll('[data-shortcut-close]'), function (el) {
+      el.addEventListener('click', closeShortcutModal);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (shortcutModal.hidden) return;
+      if (e.key === 'Escape') {
+        closeShortcutModal();
+        return;
+      }
+      if (e.key === 'Tab') {
+        var focusables = Array.prototype.slice.call(shortcutModal.querySelectorAll('button:not([disabled])'));
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !shortcutModal.contains(document.activeElement))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    document.documentElement.classList.add('pwa-installable');
+  });
+
+  window.addEventListener('appinstalled', function () {
+    deferredInstallPrompt = null;
+    setInstalledState();
+    showShortcutToast('📲 바탕화면에 다무아샵 바로가기가 추가되었습니다.');
+  });
+
+  if (isStandaloneMode()) setInstalledState();
+
+  /* 서비스워커 등록 (PWA 설치 조건 + 오프라인 대비) */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      var secure = location.protocol === 'https:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+      if (!secure) return;
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
 })();

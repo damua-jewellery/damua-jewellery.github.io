@@ -208,7 +208,7 @@
     var inquiryLabel = inquirySubmit ? inquirySubmit.querySelector('.inq-submit-label') : null;
     var inquiryDefaultLabel = inquiryLabel ? inquiryLabel.textContent : '문의 보내기';
     var inquirySending = false;
-    var INQUIRY_ENDPOINT = 'https://formsubmit.co/ajax/gim602278@gmail.com';
+    var INQUIRY_ENDPOINT = 'https://formsubmit.co/ajax/7095c8a00cc2f62c5883d8b4d908dc45';
     var INQUIRY_SUCCESS = '문의가 정상적으로 접수되었습니다. 확인 후 빠르게 답변드리겠습니다.';
     var INQUIRY_ERROR = '전송에 실패했습니다. 잠시 후 다시 시도하거나 010-3829-8398로 문의해 주세요.';
 

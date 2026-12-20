@@ -61,6 +61,11 @@
     </button>
   </div>
 
+  <!-- 인앱 브라우저에서만 보이는 쿠팡 이동 안내 (일반 브라우저에서는 숨김) -->
+  <div class="inapp-tip" id="inapp-tip" role="status" hidden>
+    <span>쿠팡이 안 열리면 오른쪽 위 ⋯ → 다른 브라우저로 열어 주세요</span>
+  </div>
+
   <div class="mobile-menu" id="mobile-menu" hidden>
     <ul class="mobile-cats">
       <li><button type="button" class="m-tab is-active" data-filter="all">전체</button></li>
@@ -818,5 +823,75 @@
 <div class="sc-toast" id="shortcut-toast" role="status" aria-live="polite" hidden></div>
 
 <script src="js/main.js"></script>
+<script>
+/* 인앱 브라우저(카카오톡·틱톡·인스타·페이스북·네이버·라인 등)에서 쿠팡 상품 클릭 시
+   쿠팡 보안 차단을 피해 쿠팡 앱 또는 외부 브라우저로 바로 연결한다. */
+(function () {
+  'use strict';
+
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/i.test(ua);
+  var isKakao = /KAKAOTALK/i.test(ua);
+  var isTikTok = /TikTok|musical_ly|BytedanceWebview|Bytedance|trill|aweme/i.test(ua);
+  var isInstagram = /Instagram/i.test(ua);
+  var isFacebook = /FBAN|FBAV|FB_IAB|FBIOS/i.test(ua);
+  var isNaver = /NAVER/i.test(ua);
+  var isLine = /Line\/\d/i.test(ua);
+  var androidWebView = isAndroid && /;\s*wv\b/i.test(ua);
+  var iosWebView = isIOS && /AppleWebKit/i.test(ua) && !/Safari\//i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
+  var inApp = isKakao || isTikTok || isInstagram || isFacebook || isNaver || isLine || androidWebView || iosWebView;
+
+  if (!inApp) return;
+
+  var tip = document.getElementById('inapp-tip');
+  if (tip) tip.hidden = false;
+
+  function getProductId(href) {
+    var match = String(href || '').match(/coupang\.com\/vp\/products\/(\d+)/i);
+    return match ? match[1] : null;
+  }
+
+  function findCoupangLink(event) {
+    var el = event.target;
+    while (el && el !== document) {
+      if (el.tagName === 'A' && /coupang\.com\/vp\/products\//i.test(el.getAttribute('href') || '')) return el;
+      el = el.parentNode;
+    }
+    return null;
+  }
+
+  document.addEventListener('click', function (event) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var link = findCoupangLink(event);
+    if (!link) return;
+
+    var href = link.href || link.getAttribute('href');
+    var id = getProductId(href);
+    if (!id) return;
+
+    var mobileUrl = 'https://m.coupang.com/vm/products/' + id;
+    var targetUrl = '';
+
+    if (isIOS) {
+      /* iOS 인앱 웹뷰: 유니버설 링크(m.coupang.com)로 열어 쿠팡 앱 전환을 돕는다. */
+      targetUrl = mobileUrl;
+    } else if (isKakao) {
+      /* 안드로이드 카카오톡 인앱: 카카오톡 밖(외부 브라우저)으로 페이지를 넘긴다. */
+      targetUrl = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(href);
+    } else if (isAndroid) {
+      /* 그 외 안드로이드 인앱 웹뷰: 쿠팡 앱을 직접 호출하고, 앱이 없으면 모바일 링크로 대체한다. */
+      targetUrl = 'intent://www.coupang.com/vp/products/' + id +
+        '#Intent;scheme=https;package=com.coupang.mobile;S.browser_fallback_url=' +
+        encodeURIComponent(mobileUrl) + ';end';
+    } else {
+      targetUrl = mobileUrl;
+    }
+
+    event.preventDefault();
+    window.location.href = targetUrl;
+  }, false);
+})();
+</script>
 </body>
 </html>

@@ -92,6 +92,21 @@ h1,h2,p{margin:0}
 .mobile-links{margin-top:12px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:10px}
 .mobile-links a{font-size:13px;color:var(--sub)}
 
+/* ---------- 인앱 브라우저 전용 쿠팡 이동 안내 (일반 브라우저에서는 숨김) ---------- */
+.inapp-tip{
+  padding:6px 12px;
+  background:#faf7f2;
+  border-top:1px solid var(--line);
+  color:#5f574e;
+  font-size:11.5px;
+  line-height:1.35;
+  letter-spacing:-.03em;
+  text-align:center;
+}
+.inapp-tip span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inapp-tip[hidden]{display:none}
+@media (max-width:380px){.inapp-tip{padding:6px 8px;font-size:10.5px}}
+
 /* ---------- hero brand card ---------- */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .band{background:#fff;border-bottom:1px solid var(--line)}

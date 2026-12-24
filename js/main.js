@@ -210,6 +210,144 @@
     });
   }
 
+  /* 🤝 비즈니스 · 협업 제안 모달 + 폼 (FormSubmit AJAX, 문의창과 같은 비공개 수신) */
+  var collabOpenBtn = document.getElementById('collab-open-btn');
+  var collabModal = document.getElementById('collab-modal');
+  var collabForm = document.getElementById('collab-form');
+  if (collabOpenBtn && collabModal) {
+    var collabLastFocus = null;
+    var collabDialog = collabModal.querySelector('.sc-dialog');
+
+    function openCollabModal() {
+      collabLastFocus = document.activeElement;
+      collabModal.hidden = false;
+      document.body.classList.add('sc-lock');
+      if (collabDialog) collabDialog.focus();
+      var firstField = collabModal.querySelector('#collab-name');
+      if (firstField) firstField.focus();
+    }
+
+    function closeCollabModal() {
+      if (collabModal.hidden) return;
+      collabModal.hidden = true;
+      var shortcutModalEl = document.getElementById('shortcut-modal');
+      if (!shortcutModalEl || shortcutModalEl.hidden) document.body.classList.remove('sc-lock');
+      if (collabLastFocus && collabLastFocus.focus) collabLastFocus.focus();
+    }
+
+    collabOpenBtn.addEventListener('click', openCollabModal);
+
+    Array.prototype.forEach.call(collabModal.querySelectorAll('[data-collab-close]'), function (el) {
+      el.addEventListener('click', closeCollabModal);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (collabModal.hidden) return;
+      if (e.key === 'Escape') {
+        closeCollabModal();
+        return;
+      }
+      if (e.key === 'Tab') {
+        var focusables = Array.prototype.slice.call(collabModal.querySelectorAll('button:not([disabled]), input:not([type="hidden"]):not([tabindex="-1"]), textarea'));
+        if (!focusables.length) return;
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey && (document.activeElement === first || !collabModal.contains(document.activeElement))) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
+
+  if (collabForm) {
+    var collabStatus = document.getElementById('collab-status');
+    var collabSubmit = document.getElementById('collab-submit');
+    var collabLabel = collabSubmit ? collabSubmit.querySelector('.inq-submit-label') : null;
+    var collabDefaultLabel = collabLabel ? collabLabel.textContent : '제안 보내기';
+    var collabSending = false;
+    var COLLAB_ENDPOINT = 'https://formsubmit.co/ajax/7095c8a00cc2f62c5883d8b4d908dc45';
+    var COLLAB_SUCCESS = '제안이 정상적으로 접수되었습니다. 확인 후 개별 회신드리겠습니다.';
+    var COLLAB_ERROR = '전송에 실패했습니다. 잠시 후 다시 시도하거나 010-3829-8398로 연락해 주세요.';
+
+    function setCollabStatus(type, message) {
+      if (!collabStatus) return;
+      collabStatus.textContent = message || '';
+      collabStatus.className = 'inq-status' + (type ? ' is-' + type : '');
+      collabStatus.hidden = !message;
+    }
+
+    function endCollabSending() {
+      collabSending = false;
+      if (collabSubmit) {
+        collabSubmit.disabled = false;
+        collabSubmit.classList.remove('is-loading');
+      }
+      if (collabLabel) collabLabel.textContent = collabDefaultLabel;
+    }
+
+    collabForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (collabSending) return;
+
+      var nameEl = collabForm.querySelector('[name="성함 / 업체명"]');
+      var contactEl = collabForm.querySelector('[name="연락처 (이메일 또는 전화번호)"]');
+      var messageEl = collabForm.querySelector('[name="제안 내용"]');
+      var entries = [nameEl, contactEl, messageEl];
+      for (var i = 0; i < entries.length; i++) {
+        if (entries[i] && !entries[i].value.trim()) {
+          setCollabStatus('error', '성함 / 업체명, 연락처, 제안 내용을 모두 입력해 주세요.');
+          entries[i].focus();
+          return;
+        }
+      }
+
+      var payload = {};
+      new FormData(collabForm).forEach(function (value, key) {
+        payload[key] = typeof value === 'string' ? value.trim() : value;
+      });
+      if (!payload._honey) delete payload._honey;
+
+      collabSending = true;
+      if (collabSubmit) {
+        collabSubmit.disabled = true;
+        collabSubmit.classList.add('is-loading');
+      }
+      if (collabLabel) collabLabel.textContent = '전송 중...';
+      setCollabStatus('', '');
+
+      fetch(COLLAB_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (body) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            if (body && (body.success === false || body.success === 'false')) {
+              throw new Error('FormSubmit rejected');
+            }
+            return body;
+          });
+        })
+        .then(function () {
+          collabForm.reset();
+          setCollabStatus('success', COLLAB_SUCCESS);
+          endCollabSending();
+        })
+        .catch(function () {
+          setCollabStatus('error', COLLAB_ERROR);
+          endCollabSending();
+        });
+    });
+  }
+
   /* ---------- 📲 홈 화면 바로가기 추가 (PWA + 기기별 안내) ---------- */
   var shortcutBtn = document.getElementById('shortcut-add-btn');
   var shortcutModal = document.getElementById('shortcut-modal');

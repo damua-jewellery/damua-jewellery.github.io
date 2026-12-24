@@ -116,6 +116,8 @@ h1,h2,p{margin:0}
 .hero picture{display:block;width:100%;height:100%}
 .hero img{width:100%;height:100%;object-fit:cover}
 .band-actions{display:flex;flex-direction:column;gap:8px;max-width:680px;margin:0 auto;padding:14px 20px 10px;background:#fff}
+.band-actions-main{display:grid;grid-template-columns:1.16fr 1fr;gap:10px;align-items:stretch}
+.band-actions-main > *{min-width:0}
 .band-actions-sub{display:flex;gap:8px}
 .band-actions-sub > .btn{flex:1 1 0;min-width:0}
 .btn{
@@ -144,6 +146,22 @@ h1,h2,p{margin:0}
 .btn-inquiry-primary:hover{background:linear-gradient(180deg,#e9c98a 0%,#c6a15b 100%);color:#171208}
 .btn-inquiry-primary:active{transform:translateY(1px)}
 .btn-inquiry-primary:focus-visible{outline:2px solid #9c7c50;outline-offset:3px}
+
+/* ---------- 🤝 비즈니스 · 협업 제안 — 상단 서브 강조 버튼 (아이보리+골드) ---------- */
+.btn-collab{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;height:60px;padding:0 16px;border-radius:999px;
+  background:linear-gradient(180deg,#fffaf0 0%,#f2e6ce 100%);
+  border:2px solid #c6a15b;color:#2b2115;
+  font-size:17px;font-weight:800;letter-spacing:-0.01em;white-space:nowrap;
+  box-shadow:0 12px 24px -16px rgba(120,88,40,.6),inset 0 1px 0 rgba(255,255,255,.85);
+  transition:background .18s,color .18s,transform .15s;
+}
+.btn-collab-ico{flex:0 0 20px;width:20px;height:20px;fill:none;stroke:#a17c42;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .18s}
+.btn-collab:hover{background:linear-gradient(180deg,#2c261f 0%,#14110f 100%);color:#f7e7c6}
+.btn-collab:hover .btn-collab-ico{stroke:#e8cb8a}
+.btn-collab:active{transform:translateY(1px)}
+.btn-collab:focus-visible{outline:2px solid #9c7c50;outline-offset:3px}
 
 /* ---------- 📲 내 폰에 다무아샵 바로가기 추가 버튼 (보조) ---------- */
 .btn-shortcut{
@@ -447,6 +465,23 @@ body.sc-lock{overflow:hidden}
   font-size:13.5px;font-weight:700;color:#3a2c17;text-align:center;
 }
 
+/* ---------- 🤝 비즈니스 · 협업 제안 모달 (다크 골드 · 아이보리) ---------- */
+.collab-dialog{width:min(440px,100%)}
+.collab-head{padding:20px 22px 15px}
+.collab-eyebrow{margin:0 0 5px;font-size:10.5px;font-weight:700;letter-spacing:.26em;color:#c6a15b}
+.collab-title{font-size:22px}
+.collab-lead{margin:8px 0 0;font-size:13.5px;font-weight:700;line-height:1.5;color:#f5ead6;word-break:keep-all;text-wrap:balance}
+.collab-form{padding:16px 18px 18px;display:grid;gap:12px;background:#fbf8f2;border-radius:0 0 21px 21px}
+.collab-form .inq-field{gap:6px}
+.collab-form .inq-field label{font-size:13.5px}
+.collab-form .inq-field input{height:48px;padding:11px 13px;font-size:16px}
+.collab-form .inq-field textarea{min-height:100px;padding:11px 13px;font-size:16px;line-height:1.5}
+.collab-submit{height:54px;margin-top:2px;font-size:17px}
+.collab-privacy-box{padding:9px 10px;font-size:12.5px;line-height:1.45}
+.collab-contact{margin:0;text-align:center;font-size:13px;font-weight:700;color:#554838;line-height:1.5;word-break:keep-all}
+.collab-contact a{color:#2b2115;font-weight:800;border-bottom:1px solid rgba(198,161,91,.7);padding-bottom:1px;white-space:nowrap}
+.collab-contact a:hover{border-color:#9c7c50}
+
 /* ---------- footer ---------- */
 .site-footer{padding:34px 0 44px;background:#fff}
 .foot-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
@@ -475,9 +510,25 @@ body.sc-lock{overflow:hidden}
   .menu-toggle{display:block}
 
   .band-actions{padding:10px 12px 8px;gap:7px;max-width:none}
+  .band-actions-main{grid-template-columns:1fr;gap:7px}
   .band-actions-sub{gap:6px}
   .btn{height:43px;font-size:13.5px;padding:0 10px}
   .btn-inquiry-primary{height:56px;font-size:17.5px;padding:0 14px}
+  .btn-collab{height:50px;padding:0 14px;font-size:16px;gap:7px;box-shadow:0 8px 18px -13px rgba(120,88,40,.55),inset 0 1px 0 rgba(255,255,255,.85)}
+  .btn-collab-ico{flex-basis:18px;width:18px;height:18px}
+  .collab-dialog{max-height:94vh;border-radius:20px}
+  .collab-dialog .collab-head{padding:17px 18px 13px;border-radius:19px 19px 0 0}
+  .collab-eyebrow{font-size:10px}
+  .collab-dialog .collab-title{font-size:20px}
+  .collab-lead{margin-top:6px;font-size:13px}
+  .collab-form{padding:13px 13px 15px;gap:10px;border-radius:0 0 19px 19px}
+  .collab-form .inq-field{gap:5px}
+  .collab-form .inq-field label{font-size:13px}
+  .collab-form .inq-field input{height:46px;padding:10px 12px;font-size:16px}
+  .collab-form .inq-field textarea{min-height:92px;padding:10px 12px;font-size:16px}
+  .collab-form .collab-submit{height:50px;font-size:16px}
+  .collab-form .collab-privacy-box{padding:8px 9px;font-size:12px;line-height:1.45}
+  .collab-contact{font-size:12.5px}
   .btn-shortcut{height:43px;font-size:13px;padding:0 10px;letter-spacing:-0.02em;gap:5px}
   .sc-modal{padding:12px}
   .sc-dialog{max-height:94vh;border-radius:20px}

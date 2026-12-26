@@ -1277,29 +1277,6 @@
   </div>
 </div>
 
-<!-- 🛍️ 틱톡 등 인앱 브라우저에서 쿠팡 링크 클릭 시 — 2줄 안내 팝업 -->
-<div class="sc-modal" id="coupang-inapp-modal" hidden>
-  <div class="sc-backdrop" data-coupang-close></div>
-  <div class="sc-dialog" role="dialog" aria-modal="true" aria-label="쿠팡 상품 안내" aria-describedby="cp-card" tabindex="-1">
-    <button type="button" class="sc-close" data-coupang-close aria-label="안내 닫기">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-
-    <div class="sc-head"></div>
-
-    <div class="sc-body">
-      <div class="sc-card" id="cp-card">
-        <p class="sc-line"><span class="sc-num">1</span><span>오른쪽 위 [⋯] 누르기</span></p>
-        <p class="sc-line"><span class="sc-num">2</span><span>'브라우저에서 열기' 누르면 연결됩니다.</span></p>
-      </div>
-
-      <button type="button" class="sc-ok" id="cp-copy">상품 링크 복사</button>
-      <button type="button" class="cp-close" data-coupang-close>확인</button>
-    </div>
-  </div>
-</div>
-
-<div class="sc-toast" id="coupang-toast" role="status" aria-live="polite" hidden></div>
 <div class="sc-toast" id="shortcut-toast" role="status" aria-live="polite" hidden></div>
 
 <script src="js/main.js"></script>
@@ -1307,8 +1284,8 @@
 /* 인앱 브라우저(카카오톡·틱톡·인스타·페이스북·네이버·라인 등)에서 쿠팡 상품 클릭 시
    - iOS 인앱: m.coupang.com (기존 유지)
    - 안드로이드 카카오톡: kakaotalk://web/openExternal 로 외부 브라우저 연결
-   - 틱톡 등 그 외 안드로이드 인앱: intent:// 는 "작업을 완료할 수 없습니다" 오류가 나므로
-     intent 호출 없이 2줄 안내 팝업(#coupang-inapp-modal) + 상품 링크 복사로 안내한다. */
+   - 안드로이드 그 외 인앱(틱톡·인스타·페이스북·네이버·라인 등): v20부터 안내 팝업 없이
+     m.coupang.com 상품 페이지로 바로 이동한다. */
 (function () {
   'use strict';
 
@@ -1329,105 +1306,6 @@
 
   var tip = document.getElementById('inapp-tip');
   if (tip) tip.hidden = false;
-
-  var cpModal = document.getElementById('coupang-inapp-modal');
-  var cpCopyBtn = document.getElementById('cp-copy');
-  var cpToast = document.getElementById('coupang-toast');
-  var cpToastTimer = null;
-  var cpCurrentUrl = '';
-  var cpLastFocus = null;
-
-  function showCpToast(message) {
-    if (!cpToast) return;
-    cpToast.textContent = message;
-    cpToast.hidden = false;
-    clearTimeout(cpToastTimer);
-    cpToastTimer = setTimeout(function () { cpToast.hidden = true; }, 2400);
-  }
-
-  function openCpModal(url, link) {
-    if (!cpModal) return;
-    cpCurrentUrl = url;
-    cpLastFocus = link || document.activeElement;
-    cpModal.hidden = false;
-    document.body.classList.add('sc-lock');
-    if (cpCopyBtn) cpCopyBtn.focus();
-    else {
-      var dialog = cpModal.querySelector('.sc-dialog');
-      if (dialog) dialog.focus();
-    }
-  }
-
-  function closeCpModal() {
-    if (!cpModal || cpModal.hidden) return;
-    cpModal.hidden = true;
-    document.body.classList.remove('sc-lock');
-    if (cpLastFocus && cpLastFocus.focus) cpLastFocus.focus();
-  }
-
-  function legacyCopy(text) {
-    var ok = false;
-    try {
-      var ta = document.createElement('textarea');
-      ta.value = text;
-      ta.setAttribute('readonly', '');
-      ta.style.position = 'fixed';
-      ta.style.top = '-1000px';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      ta.setSelectionRange(0, ta.value.length);
-      ok = document.execCommand('copy');
-      document.body.removeChild(ta);
-    } catch (err) {
-      ok = false;
-    }
-    return ok;
-  }
-
-  function copyCpLink() {
-    var text = cpCurrentUrl;
-    if (!text) return;
-    var done = function (ok) {
-      showCpToast(ok ? '상품 링크를 복사했어요' : '링크를 복사하지 못했어요');
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () {
-        done(true);
-      }, function () {
-        done(legacyCopy(text));
-      });
-    } else {
-      done(legacyCopy(text));
-    }
-  }
-
-  if (cpModal) {
-    Array.prototype.forEach.call(cpModal.querySelectorAll('[data-coupang-close]'), function (el) {
-      el.addEventListener('click', closeCpModal);
-    });
-    if (cpCopyBtn) cpCopyBtn.addEventListener('click', copyCpLink);
-    document.addEventListener('keydown', function (e) {
-      if (cpModal.hidden) return;
-      if (e.key === 'Escape') {
-        closeCpModal();
-        return;
-      }
-      if (e.key === 'Tab') {
-        var focusables = Array.prototype.slice.call(cpModal.querySelectorAll('button:not([disabled])'));
-        if (!focusables.length) return;
-        var first = focusables[0];
-        var last = focusables[focusables.length - 1];
-        if (e.shiftKey && (document.activeElement === first || !cpModal.contains(document.activeElement))) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
-    });
-  }
 
   function getProductId(href) {
     var match = String(href || '').match(/coupang\.com\/vp\/products\/(\d+)/i);
@@ -1453,7 +1331,6 @@
     if (!id) return;
 
     var mobileUrl = 'https://m.coupang.com/vm/products/' + id;
-    var wwwUrl = 'https://www.coupang.com/vp/products/' + id;
     var targetUrl = '';
 
     if (isIOS) {
@@ -1462,13 +1339,9 @@
     } else if (isKakao) {
       /* 안드로이드 카카오톡 인앱: 카카오톡 밖(외부 브라우저)으로 페이지를 넘긴다. */
       targetUrl = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(href);
-    } else if (isAndroid) {
-      /* 틱톡 등 그 외 안드로이드 인앱 웹뷰: intent:// 호출은 까만 토스트 오류
-         ("작업을 완료할 수 없습니다")가 뜨므로 쓰지 않고, 2줄 안내 팝업을 띄운다. */
-      event.preventDefault();
-      openCpModal(wwwUrl, link);
-      return;
     } else {
+      /* 안드로이드 인앱(틱톡·인스타·페이스북·네이버·라인 등): 안내 팝업으로 가로채지 않고
+         쿠팡 모바일 상품 페이지로 바로 이동한다. */
       targetUrl = mobileUrl;
     }
 

@@ -300,6 +300,98 @@ body.sc-lock{overflow:hidden}
 }
 .hero-privacy-box .tel-nowrap{white-space:nowrap}
 
+/* ---------- 2026-12-29 v23 Hero 시안 — 다크·골드 에디토리얼 + 무보정 실물 광택 영상 ---------- */
+.band-hero{
+  position:relative;background:#14110f;border-bottom:0;color:#f5ead6;overflow:hidden;
+}
+.band-hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(900px 420px at 50% -60px, rgba(198,161,91,.20), rgba(198,161,91,0) 70%),
+    radial-gradient(620px 520px at 86% 46%, rgba(198,161,91,.09), rgba(198,161,91,0) 70%);
+}
+.hero-stage{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:minmax(0,1fr) 248px;
+  grid-template-areas:"copy media" "actions media";
+  align-items:center;column-gap:76px;
+  max-width:1120px;margin:0 auto;padding:28px 32px 30px;
+}
+.hero-stage::before,.hero-stage::after{
+  content:"";position:absolute;left:32px;right:32px;height:1px;
+  background:linear-gradient(90deg, rgba(198,161,91,0) 0%, rgba(198,161,91,.55) 18%, rgba(232,203,138,.85) 50%, rgba(198,161,91,.55) 82%, rgba(198,161,91,0) 100%);
+}
+.hero-stage::before{top:0}
+.hero-stage::after{bottom:0}
+
+.hero-copy{grid-area:copy;align-self:end;text-align:left;max-width:660px}
+.hero-eyebrow{
+  display:flex;align-items:center;gap:12px;margin:0;
+  font-size:10.5px;font-weight:600;letter-spacing:.34em;line-height:1.2;
+  color:#d9b879;text-transform:uppercase;
+}
+.hero-eyebrow-line{display:inline-block;flex:0 0 auto;width:34px;height:1px;background:linear-gradient(90deg,rgba(198,161,91,0),#c6a15b)}
+.hero-eyebrow-line:last-child{background:linear-gradient(90deg,#c6a15b,rgba(198,161,91,0))}
+.hero-title{
+  margin:14px 0 0;
+  font-family:var(--serif);font-weight:600;
+  font-size:46px;line-height:1.28;letter-spacing:.015em;
+  color:#f4e3c3;
+  word-break:keep-all;
+}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  .hero-title{
+    background:linear-gradient(180deg,#fff3d8 0%,#ecd3a0 52%,#c9a765 100%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+  }
+}
+.hero-rule{display:flex;align-items:center;gap:10px;margin:20px 0 18px;height:7px}
+.hero-rule span{display:block;height:1px;width:72px}
+.hero-rule span:first-child{background:linear-gradient(90deg,rgba(198,161,91,0),rgba(198,161,91,.9))}
+.hero-rule span:last-child{background:linear-gradient(90deg,rgba(198,161,91,.9),rgba(198,161,91,0))}
+.hero-rule i{display:block;width:5px;height:5px;background:#d8b577;transform:rotate(45deg);box-shadow:0 0 8px rgba(216,181,119,.55)}
+.hero-sub{
+  margin:0;max-width:540px;
+  font-size:15px;line-height:1.8;font-weight:500;letter-spacing:-.01em;
+  color:#d6c7ab;word-break:keep-all;text-wrap:balance;
+}
+
+.hero-media{grid-area:media;margin:0;align-self:center;justify-self:center;width:248px}
+.hero-frame{
+  position:relative;padding:7px;border:1px solid rgba(214,178,112,.85);border-radius:2px;
+  background:linear-gradient(155deg,#2a2118 0%,#120f0c 100%);
+  box-shadow:0 34px 60px -30px rgba(0,0,0,.9), 0 0 80px -26px rgba(198,161,91,.38);
+}
+.hero-frame::before{
+  content:"";position:absolute;inset:-11px;border:1px solid rgba(198,161,91,.26);border-radius:3px;pointer-events:none;
+}
+.hero-video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#0c0a08}
+.hero-figcap{
+  margin:18px 0 0;text-align:center;
+  font-size:10px;font-weight:600;letter-spacing:.3em;color:#c2a26a;
+}
+
+/* hero 안 버튼 흐름 — 기존 4버튼 그대로, 다크 배경용 스타일만 맞춤 */
+.band-hero .band-actions{grid-area:actions;align-self:start;max-width:540px;margin:0;padding:26px 0 0;background:transparent;gap:9px}
+.band-hero .band-actions-main{grid-template-columns:1.16fr 1fr;gap:10px}
+.band-hero .btn-inquiry-primary{
+  height:58px;font-size:18px;
+  background:linear-gradient(180deg,#f1d7a1 0%,#d4ad68 55%,#c29754 100%);
+  border:1px solid rgba(255,240,205,.7);color:#1c1409;
+  box-shadow:0 18px 30px -16px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,250,232,.75);
+}
+.band-hero .btn-inquiry-primary:hover{background:linear-gradient(180deg,#fff3d6 0%,#e7c582 60%,#cfa65f 100%);color:#171208}
+.band-hero .btn-collab{height:58px}
+.band-hero .band-actions-sub{gap:9px}
+.band-hero .btn-line,.band-hero .btn-shortcut{
+  height:44px;background:rgba(255,244,222,.04);border:1px solid rgba(198,161,91,.5);color:#ecd9b4;
+  box-shadow:none;
+}
+.band-hero .btn-line:hover,.band-hero .btn-shortcut:hover{background:rgba(198,161,91,.16);border-color:rgba(232,203,138,.85);color:#fff5df}
+.band-hero .btn-shortcut-ico{box-shadow:0 0 0 1px rgba(198,161,91,.5)}
+.hero-base{position:relative;z-index:1;background:#fff;padding:10px 0 0}
+
 /* ---------- collection ---------- */
 .collection{padding:44px 0 8px;scroll-margin-top:84px}
 .sec-head{
@@ -599,4 +691,34 @@ body.sc-lock{overflow:hidden}
 @media (max-width:380px){
   .grid{gap:20px 9px}
   .card-name{font-size:12px}
+}
+
+/* ---------- 2026-12-29 v23 Hero 시안 — 모바일/태블릿 (390×844 첫 화면 안에 문구+영상+주요 버튼) ---------- */
+@media (max-width:900px){
+  .hero-stage{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"copy" "media" "actions";
+    column-gap:0;justify-items:center;
+    max-width:none;padding:16px 16px 12px;
+  }
+  .hero-stage::before,.hero-stage::after{left:16px;right:16px}
+  .hero-copy{text-align:center;max-width:none;align-self:auto}
+  .hero-eyebrow{justify-content:center;gap:9px;font-size:9.5px;letter-spacing:.3em}
+  .hero-eyebrow-line{width:22px}
+  .hero-title{margin-top:8px;font-size:clamp(23px,6.9vw,28px);line-height:1.32}
+  .hero-rule{margin:10px 0 9px;justify-content:center;gap:8px;height:5px}
+  .hero-rule span{width:42px}
+  .hero-rule i{width:4px;height:4px}
+  .hero-sub{font-size:12px;line-height:1.68;max-width:340px}
+  .hero-media{width:min(200px,52vw);margin:12px auto 0}
+  .hero-frame{padding:5px}
+  .hero-frame::before{inset:-8px}
+  .hero-figcap{display:none}
+  .band-hero .band-actions{max-width:none;width:100%;margin:12px auto 0;padding:0;gap:6px}
+  .band-hero .band-actions-main{grid-template-columns:1fr;gap:6px}
+  .band-hero .band-actions-sub{gap:6px}
+  .band-hero .btn-inquiry-primary{height:50px;font-size:16px}
+  .band-hero .btn-collab{height:42px;font-size:14.5px}
+  .band-hero .btn-line,.band-hero .btn-shortcut,.band-hero .btn{height:40px;font-size:13px}
+  .hero-base{padding:10px 0 0}
 }

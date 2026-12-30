@@ -19,26 +19,49 @@
     unique: '유일 핸드메이드 맞춤'
   };
 
+  var currentFilter = 'all';
+  var searchInput = document.getElementById('num-search');
+  var searchClear = document.getElementById('num-search-clear');
+  var searchEmpty = document.getElementById('num-search-empty');
+
+  function normalizeSearch(v) {
+    return String(v || '').trim().toLowerCase().replace(/^#+/, '').trim();
+  }
+
+  function cardMatchesSearch(card, q) {
+    var num = card.getAttribute('data-num') || '';
+    if (/^\d+$/.test(q)) return num !== '' && parseInt(num, 10) === parseInt(q, 10);
+    var nameEl = card.querySelector('.card-name');
+    var specEl = card.querySelector('.card-spec');
+    var text = (nameEl ? nameEl.textContent : '') + ' ' + (specEl ? specEl.textContent : '') + (num ? ' #' + num : '');
+    return text.toLowerCase().indexOf(q) !== -1;
+  }
+
   function applyFilter(filter) {
+    if (filter) currentFilter = filter;
+    var q = searchInput ? normalizeSearch(searchInput.value) : '';
     var shown = 0;
     cards.forEach(function (card) {
       var cat = card.getAttribute('data-cat') || '';
       var list = cat.split(/\s+/);
-      var match = filter === 'all' || list.indexOf(filter) !== -1;
+      var matchCat = currentFilter === 'all' || list.indexOf(currentFilter) !== -1;
+      var match = q ? cardMatchesSearch(card, q) : matchCat;
       card.classList.toggle('is-hidden', !match);
       if (match) shown++;
     });
     if (countEl) countEl.textContent = String(shown);
-    if (countLabelEl) countLabelEl.textContent = CAT_LABELS[filter] || '전체';
+    if (countLabelEl) countLabelEl.textContent = q ? '검색' : (CAT_LABELS[currentFilter] || '전체');
 
     tabs.forEach(function (t) {
-      var on = t.getAttribute('data-filter') === filter;
+      var on = !q && t.getAttribute('data-filter') === currentFilter;
       t.classList.toggle('is-active', on);
       t.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     mTabs.forEach(function (t) {
-      t.classList.toggle('is-active', t.getAttribute('data-filter') === filter);
+      t.classList.toggle('is-active', !q && t.getAttribute('data-filter') === currentFilter);
     });
+    if (searchClear) searchClear.hidden = !(searchInput && searchInput.value.trim());
+    if (searchEmpty) searchEmpty.hidden = !(q && shown === 0);
   }
 
   function scrollToCollectionIfNeeded() {
@@ -51,11 +74,27 @@
 
   tabs.concat(mTabs).forEach(function (t) {
     t.addEventListener('click', function () {
+      if (searchInput) searchInput.value = '';
       applyFilter(t.getAttribute('data-filter'));
       scrollToCollectionIfNeeded();
       closeMenu();
     });
   });
+
+  /* 번호·상품명 검색창 (숫자 = 번호 카드만 / 글자 = 상품명·스펙 검색, 지우면 탭 필터로 복귀) */
+  if (searchInput) {
+    searchInput.addEventListener('input', function () { applyFilter(); });
+    searchInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); searchInput.blur(); }
+      else if (e.key === 'Escape') { searchInput.value = ''; applyFilter(); }
+    });
+  }
+  if (searchClear) {
+    searchClear.addEventListener('click', function () {
+      if (searchInput) { searchInput.value = ''; searchInput.focus(); }
+      applyFilter();
+    });
+  }
 
   function closeMenu() {
     if (!menu || !toggle) return;
